@@ -1,0 +1,6 @@
+# Use only an archive produced by package-source.py as the Docker context.
+**
+!moderation/
+!moderation/**
+!application/
+!application/**

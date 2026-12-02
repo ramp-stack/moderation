@@ -1,0 +1,3 @@
+*.onnx binary
+*.mlmodel binary
+*.bin binary

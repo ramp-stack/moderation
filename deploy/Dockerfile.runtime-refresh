@@ -1,0 +1,7 @@
+# Refresh runtime packages without rebuilding the previously verified binary.
+ARG MODERATION_BASE_IMAGE
+FROM ${MODERATION_BASE_IMAGE}
+USER 0:0
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get upgrade -y \
+    && rm -rf /var/lib/apt/lists/*
+USER 10001:10001

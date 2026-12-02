@@ -1,0 +1,37 @@
+[package]
+name = "moderation"
+version = "0.1.0"
+edition = "2024"
+description = "Shared AIR moderation contracts, media models, and opt-in moderation service."
+publish = false
+
+[workspace]
+
+[features]
+default = []
+media-models = ["dep:include_dir", "dep:sha2"]
+server = [
+    "dep:air_server", "dep:crossfire", "dep:futures", "dep:tokio", "dep:lettre",
+    "dep:aws-config", "dep:aws-sdk-sesv2", "dep:image", "dep:tract-onnx",
+    "dep:rustrict", "dep:media",
+]
+
+[dependencies]
+air = "4.0.1"
+serde = {version = "1", features = ["derive"]}
+serde_json = "1"
+include_dir = {version = "0.7.4", optional = true}
+air_server = {version = "2.0.1", optional = true}
+crossfire = {version = "3.1", optional = true, features = ["tokio"]}
+futures = {version = "0.3", optional = true}
+tokio = {version = "1", optional = true, features = ["rt-multi-thread", "macros", "time", "signal"]}
+lettre = {version = "0.11.24", optional = true, default-features = false, features = ["builder", "smtp-transport", "tokio1-rustls-tls"]}
+aws-config = {version = "1", optional = true, default-features = false, features = ["rt-tokio", "default-https-client"]}
+aws-sdk-sesv2 = {version = "1", optional = true}
+image = {version = "0.25.10", optional = true, default-features = false, features = ["jpeg", "png", "gif", "webp"]}
+tract-onnx = {version = "=0.22.1", optional = true}
+rustrict = {version = "=0.7.39", optional = true, default-features = false, features = ["censor"]}
+media = {package = "media2", version = "=0.1.1", optional = true}
+
+[build-dependencies]
+sha2 = {version = "0.10", optional = true}

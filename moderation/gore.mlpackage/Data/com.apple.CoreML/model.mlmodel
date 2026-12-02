@@ -1,0 +1,14066 @@
+˙
+a
+imageHRGB float32 NCHW [1,3,224,224], values 0..255; normalization is included*
+‡‡†ÄR<
+scores&[NSFL (gore), NSFW, SFW] probabilities
+*
+†Ä¢’
+ Orange on-device gore classifierOwen Elliott / SwiftFormer"MIT; SwiftFormer Apache-2.0¢
+orange.source.file	gore.onnx¢+
+$com.github.apple.coremltools.version9.0¢
+orange.precisionfloat32¢:
+,com.github.apple.coremltools.conversion_date
+2026-11-29¢:
++com.github.apple.coremltools.source_dialectTorchScript¢X
+orange.source.sha256@8c28c49d9075f3ad15ebdc2961f02d5b3f99be944815b848b49c9f0e6f3fb689¢4
+#com.github.apple.coremltools.sourcetorch==2.15.0≤ßÿ∏÷
+mainÆ÷
+)
+image 
+
+
+
+‡
+‡CoreML5ˆ’
+CoreML5È’scores»
+const>
+!initializers_onnx_initializer_166
+
+‹
+
+*F
+val?
+
+‹
+
+*"
+@model_path/weights/weight.bin@*7
+name/
+'
+%"#
+!initializers_onnx_initializer_166Ü
+const)
+!initializers_onnx_initializer_155
+*
+val
+
+
+
+
+}ä=*7
+name/
+'
+%"#
+!initializers_onnx_initializer_155«
+const=
+!initializers_onnx_initializer_124
+
+p
+
+*F
+val?
+
+p
+
+*#
+@model_path/weights/weight.binÄ*7
+name/
+'
+%"#
+!initializers_onnx_initializer_124Ü
+const)
+!initializers_onnx_initializer_113
+*
+val
+
+
+
+
+èÑ¡=*7
+name/
+'
+%"#
+!initializers_onnx_initializer_113≈
+const<
+ initializers_onnx_initializer_74
+
+8
+
+*F
+val?
+
+8
+
+*#
+@model_path/weights/weight.binÄ*6
+name.
+&
+$""
+ initializers_onnx_initializer_74Ñ
+const(
+ initializers_onnx_initializer_63
+*
+val
+
+
+
+
+w÷>*6
+name.
+&
+$""
+ initializers_onnx_initializer_63≈
+const<
+ initializers_onnx_initializer_36
+
+0
+
+*F
+val?
+
+0
+
+*#
+@model_path/weights/weight.bin¿*6
+name.
+&
+$""
+ initializers_onnx_initializer_36Ñ
+const(
+ initializers_onnx_initializer_25
+*
+val
+
+
+
+
+:Õ>*6
+name.
+&
+$""
+ initializers_onnx_initializer_25æ
+constA
+initializers_onnx_initializer_1
+
+
+
+
+*;
+val4
+
+
+
+
+
+
+
+ÏQ¯>’xÈ>;ﬂœ>*5
+name-
+%
+#"!
+initializers_onnx_initializer_1ë
+const"
+node_Conv_499_bias
+
+
+*:
+val3
+
+
+*#
+@model_path/weights/weight.bin¿*(
+name 
+
+"
+node_Conv_499_biasπ
+const6
+node_Conv_499_weight
+
+
+
+
+*L
+valE
+
+
+
+
+*#
+@model_path/weights/weight.binÄ**
+name"
+
+"
+node_Conv_499_weightë
+const"
+node_Conv_500_bias
+
+
+0*:
+val3
+
+
+0*#
+@model_path/weights/weight.binÄ'*(
+name 
+
+"
+node_Conv_500_biasπ
+const6
+node_Conv_500_weight
+
+0
+
+
+*L
+valE
+
+0
+
+
+*#
+@model_path/weights/weight.binÄ)**
+name"
+
+"
+node_Conv_500_weightí
+const"
+node_Conv_501_bias
+
+
+0*;
+val4
+
+
+0*$
+@model_path/weights/weight.bin¿Ì*(
+name 
+
+"
+node_Conv_501_bias∫
+const6
+node_Conv_501_weight
+
+0
+
+
+*M
+valF
+
+0
+
+
+*$
+@model_path/weights/weight.bin¿Ô**
+name"
+
+"
+node_Conv_501_weightî
+const#
+node_conv2d_3_bias
+
+¿*<
+val5
+
+¿*$
+@model_path/weights/weight.bin¿˝*(
+name 
+
+"
+node_conv2d_3_biasº
+const7
+node_conv2d_3_weight
+
+¿
+0
+
+*N
+valG
+
+¿
+0
+
+*$
+@model_path/weights/weight.binÄÑ**
+name"
+
+"
+node_conv2d_3_weightí
+const"
+node_Conv_502_bias
+
+
+0*;
+val4
+
+
+0*$
+@model_path/weights/weight.bin¿§*(
+name 
+
+"
+node_Conv_502_bias∫
+const6
+node_Conv_502_weight
+
+0
+
+
+*M
+valF
+
+0
+
+
+*$
+@model_path/weights/weight.bin¿¶**
+name"
+
+"
+node_Conv_502_weightî
+const#
+node_conv2d_6_bias
+
+¿*<
+val5
+
+¿*$
+@model_path/weights/weight.bin¿¥*(
+name 
+
+"
+node_conv2d_6_biasº
+const7
+node_conv2d_6_weight
+
+¿
+0
+
+*N
+valG
+
+¿
+0
+
+*$
+@model_path/weights/weight.binÄª**
+name"
+
+"
+node_conv2d_6_weightí
+const"
+node_Conv_503_bias
+
+
+0*;
+val4
+
+
+0*$
+@model_path/weights/weight.bin¿€*(
+name 
+
+"
+node_Conv_503_bias∫
+const6
+node_Conv_503_weight
+
+0
+
+
+*M
+valF
+
+0
+
+
+*$
+@model_path/weights/weight.bin¿›**
+name"
+
+"
+node_Conv_503_weightí
+const"
+node_conv2d_9_bias
+
+
+0*;
+val4
+
+
+0*$
+@model_path/weights/weight.bin¿Î*(
+name 
+
+"
+node_conv2d_9_bias∫
+const6
+node_conv2d_9_weight
+
+0
+0
+
+*M
+valF
+
+0
+0
+
+*$
+@model_path/weights/weight.bin¿Ì**
+name"
+
+"
+node_conv2d_9_weight‚
+constJ
+:node__native_batch_norm_legit_no_training_5__0_running_var
+
+
+0*;
+val4
+
+
+0*$
+@model_path/weights/weight.binÄ∂*P
+nameH
+@
+>"<
+:node__native_batch_norm_legit_no_training_5__0_running_var‰
+constK
+;node__native_batch_norm_legit_no_training_5__0_running_mean
+
+
+0*;
+val4
+
+
+0*$
+@model_path/weights/weight.binÄ∏*Q
+nameI
+A
+?"=
+;node__native_batch_norm_legit_no_training_5__0_running_mean‘
+constC
+3node__native_batch_norm_legit_no_training_5__0_bias
+
+
+0*;
+val4
+
+
+0*$
+@model_path/weights/weight.binÄ∫*I
+nameA
+9
+7"5
+3node__native_batch_norm_legit_no_training_5__0_biasÿ
+constE
+5node__native_batch_norm_legit_no_training_5__0_weight
+
+
+0*;
+val4
+
+
+0*$
+@model_path/weights/weight.binÄº*K
+nameC
+;
+9"7
+5node__native_batch_norm_legit_no_training_5__0_weightñ
+const$
+node_conv2d_11_bias
+
+¿*<
+val5
+
+¿*$
+@model_path/weights/weight.binÄæ*)
+name!
+
+"
+node_conv2d_11_biasæ
+const8
+node_conv2d_11_weight
+
+¿
+0
+
+*N
+valG
+
+¿
+0
+
+*$
+@model_path/weights/weight.bin¿ƒ*+
+name#
+
+"
+node_conv2d_11_weightí
+const"
+node_Conv_509_bias
+
+
+8*;
+val4
+
+
+8*$
+@model_path/weights/weight.binÄÂ
+*(
+name 
+
+"
+node_Conv_509_bias∫
+const6
+node_Conv_509_weight
+
+8
+0
+
+*M
+valF
+
+8
+0
+
+*$
+@model_path/weights/weight.bin¿Á
+**
+name"
+
+"
+node_Conv_509_weightí
+const"
+node_Conv_510_bias
+
+
+8*;
+val4
+
+
+8*$
+@model_path/weights/weight.binÄ‹*(
+name 
+
+"
+node_Conv_510_bias∫
+const6
+node_Conv_510_weight
+
+8
+
+
+*M
+valF
+
+8
+
+
+*$
+@model_path/weights/weight.bin¿ﬁ**
+name"
+
+"
+node_Conv_510_weightñ
+const$
+node_conv2d_15_bias
+
+‡*<
+val5
+
+‡*$
+@model_path/weights/weight.binÄÔ*)
+name!
+
+"
+node_conv2d_15_biasæ
+const8
+node_conv2d_15_weight
+
+‡
+8
+
+*N
+valG
+
+‡
+8
+
+*$
+@model_path/weights/weight.bin¿ˆ*+
+name#
+
+"
+node_conv2d_15_weightí
+const"
+node_Conv_511_bias
+
+
+8*;
+val4
+
+
+8*$
+@model_path/weights/weight.binÄˇ*(
+name 
+
+"
+node_Conv_511_bias∫
+const6
+node_Conv_511_weight
+
+8
+
+
+*M
+valF
+
+8
+
+
+*$
+@model_path/weights/weight.bin¿Å**
+name"
+
+"
+node_Conv_511_weightñ
+const$
+node_conv2d_18_bias
+
+‡*<
+val5
+
+‡*$
+@model_path/weights/weight.binÄí*)
+name!
+
+"
+node_conv2d_18_biasæ
+const8
+node_conv2d_18_weight
+
+‡
+8
+
+*N
+valG
+
+‡
+8
+
+*$
+@model_path/weights/weight.bin¿ô*+
+name#
+
+"
+node_conv2d_18_weightí
+const"
+node_Conv_512_bias
+
+
+8*;
+val4
+
+
+8*$
+@model_path/weights/weight.binÄ¢*(
+name 
+
+"
+node_Conv_512_bias∫
+const6
+node_Conv_512_weight
+
+8
+
+
+*M
+valF
+
+8
+
+
+*$
+@model_path/weights/weight.bin¿§**
+name"
+
+"
+node_Conv_512_weightî
+const#
+node_conv2d_21_bias
+
+
+8*;
+val4
+
+
+8*$
+@model_path/weights/weight.binÄµ*)
+name!
+
+"
+node_conv2d_21_biasº
+const7
+node_conv2d_21_weight
+
+8
+8
+
+*M
+valF
+
+8
+8
+
+*$
+@model_path/weights/weight.bin¿∑*+
+name#
+
+"
+node_conv2d_21_weight‰
+constK
+;node__native_batch_norm_legit_no_training_10__0_running_var
+
+
+8*;
+val4
+
+
+8*$
+@model_path/weights/weight.binÄö*Q
+nameI
+A
+?"=
+;node__native_batch_norm_legit_no_training_10__0_running_varÊ
+constL
+<node__native_batch_norm_legit_no_training_10__0_running_mean
+
+
+8*;
+val4
+
+
+8*$
+@model_path/weights/weight.bin¿ú*R
+nameJ
+B
+@">
+<node__native_batch_norm_legit_no_training_10__0_running_mean÷
+constD
+4node__native_batch_norm_legit_no_training_10__0_bias
+
+
+8*;
+val4
+
+
+8*$
+@model_path/weights/weight.binÄü*J
+nameB
+:
+8"6
+4node__native_batch_norm_legit_no_training_10__0_bias⁄
+constF
+6node__native_batch_norm_legit_no_training_10__0_weight
+
+
+8*;
+val4
+
+
+8*$
+@model_path/weights/weight.bin¿°*L
+nameD
+<
+:"8
+6node__native_batch_norm_legit_no_training_10__0_weightñ
+const$
+node_conv2d_23_bias
+
+‡*<
+val5
+
+‡*$
+@model_path/weights/weight.binÄ§*)
+name!
+
+"
+node_conv2d_23_biasæ
+const8
+node_conv2d_23_weight
+
+‡
+8
+
+*N
+valG
+
+‡
+8
+
+*$
+@model_path/weights/weight.bin¿´*+
+name#
+
+"
+node_conv2d_23_weightí
+const"
+node_Conv_518_bias
+
+
+p*;
+val4
+
+
+p*$
+@model_path/weights/weight.binÄ¥*(
+name 
+
+"
+node_Conv_518_bias∫
+const6
+node_Conv_518_weight
+
+p
+8
+
+*M
+valF
+
+p
+8
+
+*$
+@model_path/weights/weight.binÄ∏**
+name"
+
+"
+node_Conv_518_weightí
+const"
+node_Conv_519_bias
+
+
+p*;
+val4
+
+
+p*$
+@model_path/weights/weight.bin¿ú)*(
+name 
+
+"
+node_Conv_519_bias∫
+const6
+node_Conv_519_weight
+
+p
+
+
+*M
+valF
+
+p
+
+
+*$
+@model_path/weights/weight.bin¿†)**
+name"
+
+"
+node_Conv_519_weightñ
+const$
+node_conv2d_27_bias
+
+¿*<
+val5
+
+¿*$
+@model_path/weights/weight.bin¿¿)*)
+name!
+
+"
+node_conv2d_27_biasæ
+const8
+node_conv2d_27_weight
+
+¿
+p
+
+*N
+valG
+
+¿
+p
+
+*$
+@model_path/weights/weight.binÄœ)*+
+name#
+
+"
+node_conv2d_27_weightí
+const"
+node_Conv_520_bias
+
+
+p*;
+val4
+
+
+p*$
+@model_path/weights/weight.bin¿Ô5*(
+name 
+
+"
+node_Conv_520_bias∫
+const6
+node_Conv_520_weight
+
+p
+
+
+*M
+valF
+
+p
+
+
+*$
+@model_path/weights/weight.bin¿Û5**
+name"
+
+"
+node_Conv_520_weightñ
+const$
+node_conv2d_30_bias
+
+¿*<
+val5
+
+¿*$
+@model_path/weights/weight.bin¿ì6*)
+name!
+
+"
+node_conv2d_30_biasæ
+const8
+node_conv2d_30_weight
+
+¿
+p
+
+*N
+valG
+
+¿
+p
+
+*$
+@model_path/weights/weight.binÄ¢6*+
+name#
+
+"
+node_conv2d_30_weightí
+const"
+node_Conv_521_bias
+
+
+p*;
+val4
+
+
+p*$
+@model_path/weights/weight.bin¿¬B*(
+name 
+
+"
+node_Conv_521_bias∫
+const6
+node_Conv_521_weight
+
+p
+
+
+*M
+valF
+
+p
+
+
+*$
+@model_path/weights/weight.bin¿∆B**
+name"
+
+"
+node_Conv_521_weightñ
+const$
+node_conv2d_33_bias
+
+¿*<
+val5
+
+¿*$
+@model_path/weights/weight.bin¿ÊB*)
+name!
+
+"
+node_conv2d_33_biasæ
+const8
+node_conv2d_33_weight
+
+¿
+p
+
+*N
+valG
+
+¿
+p
+
+*$
+@model_path/weights/weight.binÄıB*+
+name#
+
+"
+node_conv2d_33_weightí
+const"
+node_Conv_522_bias
+
+
+p*;
+val4
+
+
+p*$
+@model_path/weights/weight.bin¿ïO*(
+name 
+
+"
+node_Conv_522_bias∫
+const6
+node_Conv_522_weight
+
+p
+
+
+*M
+valF
+
+p
+
+
+*$
+@model_path/weights/weight.bin¿ôO**
+name"
+
+"
+node_Conv_522_weightñ
+const$
+node_conv2d_36_bias
+
+¿*<
+val5
+
+¿*$
+@model_path/weights/weight.bin¿πO*)
+name!
+
+"
+node_conv2d_36_biasæ
+const8
+node_conv2d_36_weight
+
+¿
+p
+
+*N
+valG
+
+¿
+p
+
+*$
+@model_path/weights/weight.binÄ»O*+
+name#
+
+"
+node_conv2d_36_weightí
+const"
+node_Conv_523_bias
+
+
+p*;
+val4
+
+
+p*$
+@model_path/weights/weight.bin¿Ë[*(
+name 
+
+"
+node_Conv_523_bias∫
+const6
+node_Conv_523_weight
+
+p
+
+
+*M
+valF
+
+p
+
+
+*$
+@model_path/weights/weight.bin¿Ï[**
+name"
+
+"
+node_Conv_523_weightñ
+const$
+node_conv2d_39_bias
+
+¿*<
+val5
+
+¿*$
+@model_path/weights/weight.bin¿å\*)
+name!
+
+"
+node_conv2d_39_biasæ
+const8
+node_conv2d_39_weight
+
+¿
+p
+
+*N
+valG
+
+¿
+p
+
+*$
+@model_path/weights/weight.binÄõ\*+
+name#
+
+"
+node_conv2d_39_weightí
+const"
+node_Conv_524_bias
+
+
+p*;
+val4
+
+
+p*$
+@model_path/weights/weight.bin¿ªh*(
+name 
+
+"
+node_Conv_524_bias∫
+const6
+node_Conv_524_weight
+
+p
+
+
+*M
+valF
+
+p
+
+
+*$
+@model_path/weights/weight.bin¿øh**
+name"
+
+"
+node_Conv_524_weightî
+const#
+node_conv2d_42_bias
+
+
+p*;
+val4
+
+
+p*$
+@model_path/weights/weight.bin¿ﬂh*)
+name!
+
+"
+node_conv2d_42_biasº
+const7
+node_conv2d_42_weight
+
+p
+p
+
+*M
+valF
+
+p
+p
+
+*$
+@model_path/weights/weight.bin¿„h*+
+name#
+
+"
+node_conv2d_42_weight‰
+constK
+;node__native_batch_norm_legit_no_training_18__0_running_var
+
+
+p*;
+val4
+
+
+p*$
+@model_path/weights/weight.binÄÏk*Q
+nameI
+A
+?"=
+;node__native_batch_norm_legit_no_training_18__0_running_varÊ
+constL
+<node__native_batch_norm_legit_no_training_18__0_running_mean
+
+
+p*;
+val4
+
+
+p*$
+@model_path/weights/weight.binÄk*R
+nameJ
+B
+@">
+<node__native_batch_norm_legit_no_training_18__0_running_mean÷
+constD
+4node__native_batch_norm_legit_no_training_18__0_bias
+
+
+p*;
+val4
+
+
+p*$
+@model_path/weights/weight.binÄÙk*J
+nameB
+:
+8"6
+4node__native_batch_norm_legit_no_training_18__0_bias⁄
+constF
+6node__native_batch_norm_legit_no_training_18__0_weight
+
+
+p*;
+val4
+
+
+p*$
+@model_path/weights/weight.binÄ¯k*L
+nameD
+<
+:"8
+6node__native_batch_norm_legit_no_training_18__0_weightñ
+const$
+node_conv2d_44_bias
+
+¿*<
+val5
+
+¿*$
+@model_path/weights/weight.binÄ¸k*)
+name!
+
+"
+node_conv2d_44_biasæ
+const8
+node_conv2d_44_weight
+
+¿
+p
+
+*N
+valG
+
+¿
+p
+
+*$
+@model_path/weights/weight.bin¿äl*+
+name#
+
+"
+node_conv2d_44_weightî
+const#
+node_Conv_530_bias
+
+‹*<
+val5
+
+‹*$
+@model_path/weights/weight.binÄ´x*(
+name 
+
+"
+node_Conv_530_biasº
+const7
+node_Conv_530_weight
+
+‹
+p
+
+*N
+valG
+
+‹
+p
+
+*$
+@model_path/weights/weight.bin¿≤x**
+name"
+
+"
+node_Conv_530_weightï
+const#
+node_Conv_531_bias
+
+‹*=
+val6
+
+‹*%
+@model_path/weights/weight.binÄ≈Æ*(
+name 
+
+"
+node_Conv_531_biasΩ
+const7
+node_Conv_531_weight
+
+‹
+
+
+*O
+valH
+
+‹
+
+
+*%
+@model_path/weights/weight.bin¿ÃÆ**
+name"
+
+"
+node_Conv_531_weightó
+const$
+node_conv2d_48_bias
+
+*=
+val6
+
+*%
+@model_path/weights/weight.binÄãØ*)
+name!
+
+"
+node_conv2d_48_bias¡
+const9
+node_conv2d_48_weight 
+
+
+‹
+
+*P
+valI 
+
+
+‹
+
+*%
+@model_path/weights/weight.binÄßØ*+
+name#
+
+"
+node_conv2d_48_weightï
+const#
+node_Conv_532_bias
+
+‹*=
+val6
+
+‹*%
+@model_path/weights/weight.bin¿…ﬁ*(
+name 
+
+"
+node_Conv_532_biasΩ
+const7
+node_Conv_532_weight
+
+‹
+
+
+*O
+valH
+
+‹
+
+
+*%
+@model_path/weights/weight.binÄ—ﬁ**
+name"
+
+"
+node_Conv_532_weightó
+const$
+node_conv2d_51_bias
+
+*=
+val6
+
+*%
+@model_path/weights/weight.bin¿èﬂ*)
+name!
+
+"
+node_conv2d_51_bias¡
+const9
+node_conv2d_51_weight 
+
+
+‹
+
+*P
+valI 
+
+
+‹
+
+*%
+@model_path/weights/weight.bin¿´ﬂ*+
+name#
+
+"
+node_conv2d_51_weightï
+const#
+node_Conv_533_bias
+
+‹*=
+val6
+
+‹*%
+@model_path/weights/weight.binÄŒé*(
+name 
+
+"
+node_Conv_533_biasΩ
+const7
+node_Conv_533_weight
+
+‹
+
+
+*O
+valH
+
+‹
+
+
+*%
+@model_path/weights/weight.bin¿’é**
+name"
+
+"
+node_Conv_533_weightó
+const$
+node_conv2d_54_bias
+
+*=
+val6
+
+*%
+@model_path/weights/weight.binÄîè*)
+name!
+
+"
+node_conv2d_54_bias¡
+const9
+node_conv2d_54_weight 
+
+
+‹
+
+*P
+valI 
+
+
+‹
+
+*%
+@model_path/weights/weight.binÄ∞è*+
+name#
+
+"
+node_conv2d_54_weightï
+const#
+node_Conv_534_bias
+
+‹*=
+val6
+
+‹*%
+@model_path/weights/weight.bin¿“æ*(
+name 
+
+"
+node_Conv_534_biasΩ
+const7
+node_Conv_534_weight
+
+‹
+
+
+*O
+valH
+
+‹
+
+
+*%
+@model_path/weights/weight.binÄ⁄æ**
+name"
+
+"
+node_Conv_534_weightó
+const$
+node_conv2d_57_bias
+
+‹*=
+val6
+
+‹*%
+@model_path/weights/weight.bin¿òø*)
+name!
+
+"
+node_conv2d_57_bias¡
+const9
+node_conv2d_57_weight 
+
+‹
+‹
+
+*P
+valI 
+
+‹
+‹
+
+*%
+@model_path/weights/weight.binÄ†ø*+
+name#
+
+"
+node_conv2d_57_weightÁ
+constL
+;node__native_batch_norm_legit_no_training_24__0_running_var
+
+‹*=
+val6
+
+‹*%
+@model_path/weights/weight.binÄâÀ*Q
+nameI
+A
+?"=
+;node__native_batch_norm_legit_no_training_24__0_running_varÈ
+constM
+<node__native_batch_norm_legit_no_training_24__0_running_mean
+
+‹*=
+val6
+
+‹*%
+@model_path/weights/weight.bin¿êÀ*R
+nameJ
+B
+@">
+<node__native_batch_norm_legit_no_training_24__0_running_meanŸ
+constE
+4node__native_batch_norm_legit_no_training_24__0_bias
+
+‹*=
+val6
+
+‹*%
+@model_path/weights/weight.binÄòÀ*J
+nameB
+:
+8"6
+4node__native_batch_norm_legit_no_training_24__0_bias›
+constG
+6node__native_batch_norm_legit_no_training_24__0_weight
+
+‹*=
+val6
+
+‹*%
+@model_path/weights/weight.bin¿üÀ*L
+nameD
+<
+:"8
+6node__native_batch_norm_legit_no_training_24__0_weightó
+const$
+node_conv2d_59_bias
+
+*=
+val6
+
+*%
+@model_path/weights/weight.binÄßÀ*)
+name!
+
+"
+node_conv2d_59_bias¡
+const9
+node_conv2d_59_weight 
+
+
+‹
+
+*P
+valI 
+
+
+‹
+
+*%
+@model_path/weights/weight.binÄ√À*+
+name#
+
+"
+node_conv2d_59_weightÁ
+constL
+;node__native_batch_norm_legit_no_training_25__0_running_var
+
+‹*=
+val6
+
+‹*%
+@model_path/weights/weight.bin¿Â˙*Q
+nameI
+A
+?"=
+;node__native_batch_norm_legit_no_training_25__0_running_varÈ
+constM
+<node__native_batch_norm_legit_no_training_25__0_running_mean
+
+‹*=
+val6
+
+‹*%
+@model_path/weights/weight.binÄÌ˙*R
+nameJ
+B
+@">
+<node__native_batch_norm_legit_no_training_25__0_running_meanŸ
+constE
+4node__native_batch_norm_legit_no_training_25__0_bias
+
+‹*=
+val6
+
+‹*%
+@model_path/weights/weight.bin¿Ù˙*J
+nameB
+:
+8"6
+4node__native_batch_norm_legit_no_training_25__0_bias›
+constG
+6node__native_batch_norm_legit_no_training_25__0_weight
+
+‹*=
+val6
+
+‹*%
+@model_path/weights/weight.binÄ¸˙*L
+nameD
+<
+:"8
+6node__native_batch_norm_legit_no_training_25__0_weightÇ
+const#
+node_linear_16_bias
+
+
+*)
+val"
+
+
+
+
+
+êW æÊ0£=≤Z†=*)
+name!
+
+"
+node_linear_16_biasß
+const,
+node_linear_16_weight
+
+
+‹*C
+val<
+
+
+‹*%
+@model_path/weights/weight.bin¿É˚*+
+name#
+
+"
+node_linear_16_weightÇ
+const#
+node_linear_17_bias
+
+
+*)
+val"
+
+
+
+
+
+êW æÊ0£=≤Z†=*)
+name!
+
+"
+node_linear_17_biasß
+const,
+node_linear_17_weight
+
+
+‹*C
+val<
+
+
+‹*%
+@model_path/weights/weight.binÄô˚*+
+name#
+
+"
+node_linear_17_weightn
+const
+_inversed_first_1_y_0
+*
+val
+
+
+
+
+ÅÄÄ;*+
+name#
+
+"
+_inversed_first_1_y_0ï
+mul
+y
+
+_inversed_first_1_y_0
+x	
+
+image5
+_inversed_first_1 
+
+
+
+‡
+‡*'
+name
+
+"
+_inversed_first_1ó
+sub(
+y#
+!
+initializers_onnx_initializer_1
+x
+
+_inversed_first_1+
+first_3 
+
+
+
+‡
+‡*
+name
+
+"	
+first_3™
+const7
+_inversed_input_1_y_0
+
+
+
+
+*;
+val4
+
+
+
+
+
+
+
+Ìºã@m€é@‰8é@*+
+name#
+
+"
+_inversed_input_1_y_0ó
+mul
+y
+
+_inversed_input_1_y_0
+x
+	
+first_35
+_inversed_input_1 
+
+
+
+‡
+‡*'
+name
+
+"
+_inversed_input_1j
+const
+input_3_pad_type_0
+*
+val
+
+
+"
+custom*(
+name 
+
+"
+input_3_pad_type_0n
+const
+input_3_pad_0
+
+
+*!
+val
+
+
+
+
+
+*#
+name
+
+"
+input_3_pad_0t
+const!
+input_3_strides_0
+
+
+*
+val
+
+
+
+
+*'
+name
+
+"
+input_3_strides_0x
+const#
+input_3_dilations_0
+
+
+*
+val
+
+
+
+
+*)
+name!
+
+"
+input_3_dilations_0a
+const
+input_3_groups_0
+*
+val
+
+
+*&
+name
+
+"
+input_3_groups_0÷
+conv"
+pad_type
+
+input_3_pad_type_0
+pad
+
+input_3_pad_0
+bias
+
+node_Conv_499_bias
+groups
+
+input_3_groups_0$
+	dilations
+
+input_3_dilations_0
+x
+
+_inversed_input_1 
+strides
+
+input_3_strides_0"
+weight
+
+node_Conv_499_weight)
+input_3
+
+
+
+p
+p*
+name
+
+"	
+input_3b
+relu
+x
+	
+input_3)
+input_5
+
+
+
+p
+p*
+name
+
+"	
+input_5j
+const
+input_7_pad_type_0
+*
+val
+
+
+"
+custom*(
+name 
+
+"
+input_7_pad_type_0n
+const
+input_7_pad_0
+
+
+*!
+val
+
+
+
+
+
+*#
+name
+
+"
+input_7_pad_0t
+const!
+input_7_strides_0
+
+
+*
+val
+
+
+
+
+*'
+name
+
+"
+input_7_strides_0x
+const#
+input_7_dilations_0
+
+
+*
+val
+
+
+
+
+*)
+name!
+
+"
+input_7_dilations_0a
+const
+input_7_groups_0
+*
+val
+
+
+*&
+name
+
+"
+input_7_groups_0Ã
+conv"
+pad_type
+
+input_7_pad_type_0
+pad
+
+input_7_pad_0
+bias
+
+node_Conv_500_bias
+groups
+
+input_7_groups_0$
+	dilations
+
+input_7_dilations_0
+x
+	
+input_5 
+strides
+
+input_7_strides_0"
+weight
+
+node_Conv_500_weight)
+input_7
+
+
+0
+8
+8*
+name
+
+"	
+input_7b
+relu
+x
+	
+input_7)
+input_9
+
+
+0
+8
+8*
+name
+
+"	
+input_9l
+const
+input_11_pad_type_0
+*
+val
+
+
+"
+custom*)
+name!
+
+"
+input_11_pad_type_0p
+const
+input_11_pad_0
+
+
+*!
+val
+
+
+
+
+
+*$
+name
+
+"
+input_11_pad_0c
+const
+input_11_groups_0
+*
+val
+
+
+0*'
+name
+
+"
+input_11_groups_0v
+const"
+input_11_strides_0
+
+
+*
+val
+
+
+
+
+*(
+name 
+
+"
+input_11_strides_0z
+const$
+input_11_dilations_0
+
+
+*
+val
+
+
+
+
+**
+name"
+
+"
+input_11_dilations_0”
+conv#
+pad_type
+
+input_11_pad_type_0
+pad
+
+input_11_pad_0
+bias
+
+node_Conv_501_bias
+groups
+
+input_11_groups_0%
+	dilations
+
+input_11_dilations_0
+x
+	
+input_9!
+strides
+
+input_11_strides_0"
+weight
+
+node_Conv_501_weight*
+input_11
+
+
+0
+8
+8*
+name
+
+"
+
+input_11i
+const
+first_5_pad_type_0
+*
+val
+
+	"
+valid*(
+name 
+
+"
+first_5_pad_type_0t
+const!
+first_5_strides_0
+
+
+*
+val
+
+
+
+
+*'
+name
+
+"
+first_5_strides_0n
+const
+first_5_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *#
+name
+
+"
+first_5_pad_0x
+const#
+first_5_dilations_0
+
+
+*
+val
+
+
+
+
+*)
+name!
+
+"
+first_5_dilations_0a
+const
+first_5_groups_0
+*
+val
+
+
+*&
+name
+
+"
+first_5_groups_0Œ
+conv"
+pad_type
+
+first_5_pad_type_0
+pad
+
+first_5_pad_0
+bias
+
+node_conv2d_3_bias
+groups
+
+first_5_groups_0$
+	dilations
+
+first_5_dilations_0
+x
+
+
+input_11 
+strides
+
+first_5_strides_0"
+weight
+
+node_conv2d_3_weight*
+first_5
+
+
+¿
+8
+8*
+name
+
+"	
+first_5c
+const
+input_13_mode_0
+*
+val
+
+	"
+EXACT*%
+name
+
+"
+input_13_mode_0Ç
+gelu
+mode
+
+input_13_mode_0
+x
+	
+first_5+
+input_13
+
+
+¿
+8
+8*
+name
+
+"
+
+input_13k
+const
+first_11_pad_type_0
+*
+val
+
+	"
+valid*)
+name!
+
+"
+first_11_pad_type_0v
+const"
+first_11_strides_0
+
+
+*
+val
+
+
+
+
+*(
+name 
+
+"
+first_11_strides_0p
+const
+first_11_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *$
+name
+
+"
+first_11_pad_0z
+const$
+first_11_dilations_0
+
+
+*
+val
+
+
+
+
+**
+name"
+
+"
+first_11_dilations_0c
+const
+first_11_groups_0
+*
+val
+
+
+*'
+name
+
+"
+first_11_groups_0π
+const5
+second_17_weight_0
+
+0
+¿
+
+*O
+valH
+
+0
+¿
+
+*%
+@model_path/weights/weight.bin¿Æ˚*(
+name 
+
+"
+second_17_weight_0è
+const 
+second_17_bias_0
+
+
+0*<
+val5
+
+
+0*%
+@model_path/weights/weight.binÄœ˝*&
+name
+
+"
+second_17_bias_0“
+conv#
+pad_type
+
+first_11_pad_type_0
+pad
+
+first_11_pad_0
+bias
+
+second_17_bias_0
+groups
+
+first_11_groups_0%
+	dilations
+
+first_11_dilations_0
+x
+
+
+input_13!
+strides
+
+first_11_strides_0 
+weight
+
+second_17_weight_0+
+	second_17
+
+
+0
+8
+8*
+name
+
+"
+	second_17w
+add
+y
+
+	second_17
+x
+	
+input_9*
+input_15
+
+
+0
+8
+8*
+name
+
+"
+
+input_15l
+const
+input_17_pad_type_0
+*
+val
+
+
+"
+custom*)
+name!
+
+"
+input_17_pad_type_0p
+const
+input_17_pad_0
+
+
+*!
+val
+
+
+
+
+
+*$
+name
+
+"
+input_17_pad_0c
+const
+input_17_groups_0
+*
+val
+
+
+0*'
+name
+
+"
+input_17_groups_0v
+const"
+input_17_strides_0
+
+
+*
+val
+
+
+
+
+*(
+name 
+
+"
+input_17_strides_0z
+const$
+input_17_dilations_0
+
+
+*
+val
+
+
+
+
+**
+name"
+
+"
+input_17_dilations_0‘
+conv#
+pad_type
+
+input_17_pad_type_0
+pad
+
+input_17_pad_0
+bias
+
+node_Conv_502_bias
+groups
+
+input_17_groups_0%
+	dilations
+
+input_17_dilations_0
+x
+
+
+input_15!
+strides
+
+input_17_strides_0"
+weight
+
+node_Conv_502_weight*
+input_17
+
+
+0
+8
+8*
+name
+
+"
+
+input_17k
+const
+first_13_pad_type_0
+*
+val
+
+	"
+valid*)
+name!
+
+"
+first_13_pad_type_0v
+const"
+first_13_strides_0
+
+
+*
+val
+
+
+
+
+*(
+name 
+
+"
+first_13_strides_0p
+const
+first_13_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *$
+name
+
+"
+first_13_pad_0z
+const$
+first_13_dilations_0
+
+
+*
+val
+
+
+
+
+**
+name"
+
+"
+first_13_dilations_0c
+const
+first_13_groups_0
+*
+val
+
+
+*'
+name
+
+"
+first_13_groups_0’
+conv#
+pad_type
+
+first_13_pad_type_0
+pad
+
+first_13_pad_0
+bias
+
+node_conv2d_6_bias
+groups
+
+first_13_groups_0%
+	dilations
+
+first_13_dilations_0
+x
+
+
+input_17!
+strides
+
+first_13_strides_0"
+weight
+
+node_conv2d_6_weight+
+first_13
+
+
+¿
+8
+8*
+name
+
+"
+
+first_13c
+const
+input_19_mode_0
+*
+val
+
+	"
+EXACT*%
+name
+
+"
+input_19_mode_0É
+gelu
+mode
+
+input_19_mode_0
+x
+
+
+first_13+
+input_19
+
+
+¿
+8
+8*
+name
+
+"
+
+input_19k
+const
+first_19_pad_type_0
+*
+val
+
+	"
+valid*)
+name!
+
+"
+first_19_pad_type_0v
+const"
+first_19_strides_0
+
+
+*
+val
+
+
+
+
+*(
+name 
+
+"
+first_19_strides_0p
+const
+first_19_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *$
+name
+
+"
+first_19_pad_0z
+const$
+first_19_dilations_0
+
+
+*
+val
+
+
+
+
+**
+name"
+
+"
+first_19_dilations_0c
+const
+first_19_groups_0
+*
+val
+
+
+*'
+name
+
+"
+first_19_groups_0π
+const5
+second_29_weight_0
+
+0
+¿
+
+*O
+valH
+
+0
+¿
+
+*%
+@model_path/weights/weight.binÄ—˝*(
+name 
+
+"
+second_29_weight_0è
+const 
+second_29_bias_0
+
+
+0*<
+val5
+
+
+0*%
+@model_path/weights/weight.bin¿Òˇ*&
+name
+
+"
+second_29_bias_0“
+conv#
+pad_type
+
+first_19_pad_type_0
+pad
+
+first_19_pad_0
+bias
+
+second_29_bias_0
+groups
+
+first_19_groups_0%
+	dilations
+
+first_19_dilations_0
+x
+
+
+input_19!
+strides
+
+first_19_strides_0 
+weight
+
+second_29_weight_0+
+	second_29
+
+
+0
+8
+8*
+name
+
+"
+	second_29x
+add
+y
+
+	second_29
+x
+
+
+input_15*
+input_21
+
+
+0
+8
+8*
+name
+
+"
+
+input_21l
+const
+input_23_pad_type_0
+*
+val
+
+
+"
+custom*)
+name!
+
+"
+input_23_pad_type_0p
+const
+input_23_pad_0
+
+
+*!
+val
+
+
+
+
+
+*$
+name
+
+"
+input_23_pad_0c
+const
+input_23_groups_0
+*
+val
+
+
+0*'
+name
+
+"
+input_23_groups_0v
+const"
+input_23_strides_0
+
+
+*
+val
+
+
+
+
+*(
+name 
+
+"
+input_23_strides_0z
+const$
+input_23_dilations_0
+
+
+*
+val
+
+
+
+
+**
+name"
+
+"
+input_23_dilations_0‘
+conv#
+pad_type
+
+input_23_pad_type_0
+pad
+
+input_23_pad_0
+bias
+
+node_Conv_503_bias
+groups
+
+input_23_groups_0%
+	dilations
+
+input_23_dilations_0
+x
+
+
+input_21!
+strides
+
+input_23_strides_0"
+weight
+
+node_Conv_503_weight*
+input_23
+
+
+0
+8
+8*
+name
+
+"
+
+input_23k
+const
+first_21_pad_type_0
+*
+val
+
+	"
+valid*)
+name!
+
+"
+first_21_pad_type_0v
+const"
+first_21_strides_0
+
+
+*
+val
+
+
+
+
+*(
+name 
+
+"
+first_21_strides_0p
+const
+first_21_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *$
+name
+
+"
+first_21_pad_0z
+const$
+first_21_dilations_0
+
+
+*
+val
+
+
+
+
+**
+name"
+
+"
+first_21_dilations_0c
+const
+first_21_groups_0
+*
+val
+
+
+*'
+name
+
+"
+first_21_groups_0‘
+conv#
+pad_type
+
+first_21_pad_type_0
+pad
+
+first_21_pad_0
+bias
+
+node_conv2d_9_bias
+groups
+
+first_21_groups_0%
+	dilations
+
+first_21_dilations_0
+x
+
+
+input_23!
+strides
+
+first_21_strides_0"
+weight
+
+node_conv2d_9_weight*
+first_21
+
+
+0
+8
+8*
+name
+
+"
+
+first_21c
+const
+input_25_mode_0
+*
+val
+
+	"
+EXACT*%
+name
+
+"
+input_25_mode_0Ç
+gelu
+mode
+
+input_25_mode_0
+x
+
+
+first_21*
+input_25
+
+
+0
+8
+8*
+name
+
+"
+
+input_25k
+const
+first_27_pad_type_0
+*
+val
+
+	"
+valid*)
+name!
+
+"
+first_27_pad_type_0v
+const"
+first_27_strides_0
+
+
+*
+val
+
+
+
+
+*(
+name 
+
+"
+first_27_strides_0p
+const
+first_27_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *$
+name
+
+"
+first_27_pad_0z
+const$
+first_27_dilations_0
+
+
+*
+val
+
+
+
+
+**
+name"
+
+"
+first_27_dilations_0c
+const
+first_27_groups_0
+*
+val
+
+
+*'
+name
+
+"
+first_27_groups_0∑
+const4
+second_41_weight_0
+
+0
+0
+
+*N
+valG
+
+0
+0
+
+*%
+@model_path/weights/weight.bin¿Ûˇ*(
+name 
+
+"
+second_41_weight_0è
+const 
+second_41_bias_0
+
+
+0*<
+val5
+
+
+0*%
+@model_path/weights/weight.binÄºÄ*&
+name
+
+"
+second_41_bias_0“
+conv#
+pad_type
+
+first_27_pad_type_0
+pad
+
+first_27_pad_0
+bias
+
+second_41_bias_0
+groups
+
+first_27_groups_0%
+	dilations
+
+first_27_dilations_0
+x
+
+
+input_25!
+strides
+
+first_27_strides_0 
+weight
+
+second_41_weight_0+
+	second_41
+
+
+0
+8
+8*
+name
+
+"
+	second_41Ñ
+add
+y
+
+	second_41
+x
+
+
+input_210
+input_tensor_7
+
+
+0
+8
+8*$
+name
+
+"
+input_tensor_7a
+const
+var_548
+
+
+*!
+val
+
+
+
+
+
+0¿*
+name
+
+
+"
+op_548ã
+reshape
+shape
+	
+var_548
+x
+
+input_tensor_7+
+input_tensor_9
+
+
+0
+¿*$
+name
+
+"
+input_tensor_9`
+const
+var_553
+
+
+* 
+val
+
+
+	
+
+ *
+name
+
+
+"
+op_553ù
+const'
+input_27_weight_0
+
+0
+0*B
+val;
+
+0
+0*%
+@model_path/weights/weight.binÄæÄ*'
+name
+
+"
+input_27_weight_0ç
+const
+input_27_bias_0
+
+
+0*<
+val5
+
+
+0*%
+@model_path/weights/weight.bin¿ÜÅ*%
+name
+
+"
+input_27_bias_0
+	transpose
+perm
+	
+var_553
+x
+
+input_tensor_9 
+x_1
+
+
+¿
+0*"
+name
+
+"
+transpose_27õ
+linear
+bias
+
+input_27_bias_0
+weight
+
+input_27_weight_0
+x
+
+x_1%
+input_27
+
+
+¿
+0*
+name
+
+"
+
+input_27N
+const
+var_559
+*
+val
+
+
+*
+name
+
+
+"
+op_559g
+const
+var_562
+
+
+*'
+val 
+
+
+
+
+
+ˇˇˇˇˇˇˇˇˇ*
+name
+
+
+"
+op_562ß
+reduce_l2_norm
+axes
+	
+var_562
+	keep_dims
+	
+var_559
+x
+
+
+input_27,
+input_tensor_11
+
+
+¿
+*%
+name
+
+"
+input_tensor_11Q
+const
+var_565
+*
+val
+
+
+
+
+Ãºå+*
+name
+
+
+"
+op_565R
+const
+const_1
+*
+val
+
+
+
+
+ˇˇ*
+name
+
+"	
+const_1é
+clip
+alpha
+	
+var_565
+beta
+	
+const_1
+x
+
+input_tensor_11#
+clip_0
+
+
+¿
+*
+name
+
+
+"
+clip_0ï
+const#
+fill_0
+
+
+¿
+0*I
+valB
+
+
+¿
+0*%
+@model_path/weights/weight.bin¿àÅ*
+name
+
+
+"
+fill_0p
+mul
+y
+
+
+fill_0
+x
+
+
+clip_0&
+	second_45
+
+
+¿
+0*
+name
+
+"
+	second_45n
+real_div
+y
+
+	second_45
+x
+
+
+input_27 
+x_3
+
+
+¿
+0*
+name
+	
+"
+x_3ù
+const'
+input_29_weight_0
+
+0
+0*B
+val;
+
+0
+0*%
+@model_path/weights/weight.binÄÈ•*'
+name
+
+"
+input_29_weight_0ç
+const
+input_29_bias_0
+
+
+0*<
+val5
+
+
+0*%
+@model_path/weights/weight.bin¿±¶*%
+name
+
+"
+input_29_bias_0õ
+linear
+bias
+
+input_29_bias_0
+weight
+
+input_29_weight_0
+x
+
+x_1%
+input_29
+
+
+¿
+0*
+name
+
+"
+
+input_29N
+const
+var_590
+*
+val
+
+
+*
+name
+
+
+"
+op_590g
+const
+var_593
+
+
+*'
+val 
+
+
+
+
+
+ˇˇˇˇˇˇˇˇˇ*
+name
+
+
+"
+op_593ß
+reduce_l2_norm
+axes
+	
+var_593
+	keep_dims
+	
+var_590
+x
+
+
+input_29,
+input_tensor_15
+
+
+¿
+*%
+name
+
+"
+input_tensor_15Q
+const
+var_596
+*
+val
+
+
+
+
+Ãºå+*
+name
+
+
+"
+op_596R
+const
+const_2
+*
+val
+
+
+
+
+ˇˇ*
+name
+
+"	
+const_2é
+clip
+alpha
+	
+var_596
+beta
+	
+const_2
+x
+
+input_tensor_15#
+clip_1
+
+
+¿
+*
+name
+
+
+"
+clip_1p
+mul
+y
+
+
+fill_0
+x
+
+
+clip_1&
+	second_49
+
+
+¿
+0*
+name
+
+"
+	second_49z
+real_div
+y
+
+	second_49
+x
+
+
+input_29&
+	second_55
+
+
+¿
+0*
+name
+
+"
+	second_55ë
+const!
+transpose_2
+
+
+0*B
+val;
+
+
+0*%
+@model_path/weights/weight.bin¿≥¶*!
+name
+
+"
+transpose_2r
+const
+first_33_bias_0
+
+
+*!
+val
+
+
+
+
+
+
+    *%
+name
+
+"
+first_33_bias_0ï
+linear
+bias
+
+first_33_bias_0
+weight
+
+transpose_2
+x
+
+x_3%
+first_33
+
+
+¿
+*
+name
+
+"
+
+first_33ä
+mul)
+y$
+"
+ initializers_onnx_initializer_25
+x
+
+
+first_33%
+input_31
+
+
+¿
+*
+name
+
+"
+
+input_31N
+const
+var_617
+*
+val
+
+
+*
+name
+
+
+"
+op_617^
+const
+var_620
+
+
+*
+val
+
+
+
+
+*
+name
+
+
+"
+op_620¶
+reduce_l2_norm
+axes
+	
+var_620
+	keep_dims
+	
+var_617
+x
+
+
+input_31+
+input_tensor_19
+
+
+
+*%
+name
+
+"
+input_tensor_19Q
+const
+var_623
+*
+val
+
+
+
+
+Ãºå+*
+name
+
+
+"
+op_623R
+const
+const_3
+*
+val
+
+
+
+
+ˇˇ*
+name
+
+"	
+const_3ç
+clip
+alpha
+	
+var_623
+beta
+	
+const_3
+x
+
+input_tensor_19"
+clip_2
+
+
+
+*
+name
+
+
+"
+clip_2ï
+const#
+fill_2
+
+
+¿
+*I
+valB
+
+
+¿
+*%
+@model_path/weights/weight.bin¿µ¶*
+name
+
+
+"
+fill_2p
+mul
+y
+
+
+fill_2
+x
+
+
+clip_2&
+	second_53
+
+
+¿
+*
+name
+
+"
+	second_53x
+real_div
+y
+
+	second_53
+x
+
+
+input_31%
+first_35
+
+
+¿
+*
+name
+
+"
+
+first_35{
+mul
+y
+
+x_3
+x
+
+
+first_35,
+input_tensor_23
+
+
+¿
+0*%
+name
+
+"
+input_tensor_23o
+const
+first_37_axes_0
+
+
+*
+val
+
+
+
+
+*%
+name
+
+"
+first_37_axes_0i
+const
+first_37_keep_dims_0
+*
+val
+
+
+**
+name"
+
+"
+first_37_keep_dims_0∞
+
+reduce_sum
+axes
+
+first_37_axes_0%
+	keep_dims
+
+first_37_keep_dims_0
+x
+
+input_tensor_23$
+first_37
+
+
+
+0*
+name
+
+"
+
+first_37i
+mul
+y
+
+	second_55
+x
+
+
+first_37 
+x_5
+
+
+¿
+0*
+name
+	
+"
+x_5ù
+const'
+first_41_weight_0
+
+0
+0*B
+val;
+
+0
+0*%
+@model_path/weights/weight.binÄòß*'
+name
+
+"
+first_41_weight_0ç
+const
+first_41_bias_0
+
+
+0*<
+val5
+
+
+0*%
+@model_path/weights/weight.bin¿‡ß*%
+name
+
+"
+first_41_bias_0õ
+linear
+bias
+
+first_41_bias_0
+weight
+
+first_41_weight_0
+x
+
+x_5%
+first_41
+
+
+¿
+0*
+name
+
+"
+
+first_41c
+add
+y
+
+x_3
+x
+
+
+first_41 
+x_7
+
+
+¿
+0*
+name
+	
+"
+x_7´
+const.
+input_tensor_25_weight_0
+
+0
+0*B
+val;
+
+0
+0*%
+@model_path/weights/weight.bin¿‚ß*.
+name&
+
+"
+input_tensor_25_weight_0õ
+const&
+input_tensor_25_bias_0
+
+
+0*<
+val5
+
+
+0*%
+@model_path/weights/weight.binÄ´®*,
+name$
+
+"
+input_tensor_25_bias_0∑
+linear"
+bias
+
+input_tensor_25_bias_0&
+weight
+
+input_tensor_25_weight_0
+x
+
+x_7,
+input_tensor_25
+
+
+¿
+0*%
+name
+
+"
+input_tensor_25`
+const
+var_662
+
+
+* 
+val
+
+
+	
+
+ *
+name
+
+
+"
+op_662a
+const
+var_674
+
+
+*!
+val
+
+
+
+
+
+088*
+name
+
+
+"
+op_674å
+	transpose
+perm
+	
+var_662
+x
+
+input_tensor_25,
+input_tensor_27
+
+
+0
+¿*"
+name
+
+"
+transpose_26Ö
+reshape
+shape
+	
+var_674
+x
+
+input_tensor_27*
+first_45
+
+
+0
+8
+8*
+name
+
+"
+
+first_45ë
+mul)
+y$
+"
+ initializers_onnx_initializer_36
+x
+
+
+first_45+
+	second_63
+
+
+0
+8
+8*
+name
+
+"
+	second_63~
+add
+y
+
+	second_63
+x
+
+input_tensor_7*
+input_33
+
+
+0
+8
+8*
+name
+
+"
+
+input_33Q
+const
+var_680
+*
+val
+
+
+
+
+¨≈'7*
+name
+
+
+"
+op_680ù
+
+batch_normG
+mean?
+=
+;node__native_batch_norm_legit_no_training_5__0_running_mean
+epsilon
+	
+var_680?
+beta7
+5
+3node__native_batch_norm_legit_no_training_5__0_biasB
+gamma9
+7
+5node__native_batch_norm_legit_no_training_5__0_weight
+x
+
+
+input_33J
+variance>
+<
+:node__native_batch_norm_legit_no_training_5__0_running_var*
+input_35
+
+
+0
+8
+8*
+name
+
+"
+
+input_35k
+const
+first_47_pad_type_0
+*
+val
+
+	"
+valid*)
+name!
+
+"
+first_47_pad_type_0v
+const"
+first_47_strides_0
+
+
+*
+val
+
+
+
+
+*(
+name 
+
+"
+first_47_strides_0p
+const
+first_47_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *$
+name
+
+"
+first_47_pad_0z
+const$
+first_47_dilations_0
+
+
+*
+val
+
+
+
+
+**
+name"
+
+"
+first_47_dilations_0c
+const
+first_47_groups_0
+*
+val
+
+
+*'
+name
+
+"
+first_47_groups_0◊
+conv#
+pad_type
+
+first_47_pad_type_0
+pad
+
+first_47_pad_0
+bias
+
+node_conv2d_11_bias
+groups
+
+first_47_groups_0%
+	dilations
+
+first_47_dilations_0
+x
+
+
+input_35!
+strides
+
+first_47_strides_0#
+weight
+
+node_conv2d_11_weight+
+first_47
+
+
+¿
+8
+8*
+name
+
+"
+
+first_47c
+const
+input_37_mode_0
+*
+val
+
+	"
+EXACT*%
+name
+
+"
+input_37_mode_0É
+gelu
+mode
+
+input_37_mode_0
+x
+
+
+first_47+
+input_37
+
+
+¿
+8
+8*
+name
+
+"
+
+input_37k
+const
+first_53_pad_type_0
+*
+val
+
+	"
+valid*)
+name!
+
+"
+first_53_pad_type_0v
+const"
+first_53_strides_0
+
+
+*
+val
+
+
+
+
+*(
+name 
+
+"
+first_53_strides_0p
+const
+first_53_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *$
+name
+
+"
+first_53_pad_0z
+const$
+first_53_dilations_0
+
+
+*
+val
+
+
+
+
+**
+name"
+
+"
+first_53_dilations_0c
+const
+first_53_groups_0
+*
+val
+
+
+*'
+name
+
+"
+first_53_groups_0π
+const5
+second_75_weight_0
+
+0
+¿
+
+*O
+valH
+
+0
+¿
+
+*%
+@model_path/weights/weight.binÄ≠®*(
+name 
+
+"
+second_75_weight_0è
+const 
+second_75_bias_0
+
+
+0*<
+val5
+
+
+0*%
+@model_path/weights/weight.bin¿Õ™*&
+name
+
+"
+second_75_bias_0“
+conv#
+pad_type
+
+first_53_pad_type_0
+pad
+
+first_53_pad_0
+bias
+
+second_75_bias_0
+groups
+
+first_53_groups_0%
+	dilations
+
+first_53_dilations_0
+x
+
+
+input_37!
+strides
+
+first_53_strides_0 
+weight
+
+second_75_weight_0+
+	second_75
+
+
+0
+8
+8*
+name
+
+"
+	second_75x
+add
+y
+
+	second_75
+x
+
+
+input_33*
+input_39
+
+
+0
+8
+8*
+name
+
+"
+
+input_39l
+const
+input_41_pad_type_0
+*
+val
+
+
+"
+custom*)
+name!
+
+"
+input_41_pad_type_0p
+const
+input_41_pad_0
+
+
+*!
+val
+
+
+
+
+
+*$
+name
+
+"
+input_41_pad_0v
+const"
+input_41_strides_0
+
+
+*
+val
+
+
+
+
+*(
+name 
+
+"
+input_41_strides_0z
+const$
+input_41_dilations_0
+
+
+*
+val
+
+
+
+
+**
+name"
+
+"
+input_41_dilations_0c
+const
+input_41_groups_0
+*
+val
+
+
+*'
+name
+
+"
+input_41_groups_0‘
+conv#
+pad_type
+
+input_41_pad_type_0
+pad
+
+input_41_pad_0
+bias
+
+node_Conv_509_bias
+groups
+
+input_41_groups_0%
+	dilations
+
+input_41_dilations_0
+x
+
+
+input_39!
+strides
+
+input_41_strides_0"
+weight
+
+node_Conv_509_weight*
+input_41
+
+
+8
+
+*
+name
+
+"
+
+input_41l
+const
+input_43_pad_type_0
+*
+val
+
+
+"
+custom*)
+name!
+
+"
+input_43_pad_type_0p
+const
+input_43_pad_0
+
+
+*!
+val
+
+
+
+
+
+*$
+name
+
+"
+input_43_pad_0c
+const
+input_43_groups_0
+*
+val
+
+
+8*'
+name
+
+"
+input_43_groups_0v
+const"
+input_43_strides_0
+
+
+*
+val
+
+
+
+
+*(
+name 
+
+"
+input_43_strides_0z
+const$
+input_43_dilations_0
+
+
+*
+val
+
+
+
+
+**
+name"
+
+"
+input_43_dilations_0‘
+conv#
+pad_type
+
+input_43_pad_type_0
+pad
+
+input_43_pad_0
+bias
+
+node_Conv_510_bias
+groups
+
+input_43_groups_0%
+	dilations
+
+input_43_dilations_0
+x
+
+
+input_41!
+strides
+
+input_43_strides_0"
+weight
+
+node_Conv_510_weight*
+input_43
+
+
+8
+
+*
+name
+
+"
+
+input_43k
+const
+first_55_pad_type_0
+*
+val
+
+	"
+valid*)
+name!
+
+"
+first_55_pad_type_0v
+const"
+first_55_strides_0
+
+
+*
+val
+
+
+
+
+*(
+name 
+
+"
+first_55_strides_0p
+const
+first_55_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *$
+name
+
+"
+first_55_pad_0z
+const$
+first_55_dilations_0
+
+
+*
+val
+
+
+
+
+**
+name"
+
+"
+first_55_dilations_0c
+const
+first_55_groups_0
+*
+val
+
+
+*'
+name
+
+"
+first_55_groups_0◊
+conv#
+pad_type
+
+first_55_pad_type_0
+pad
+
+first_55_pad_0
+bias
+
+node_conv2d_15_bias
+groups
+
+first_55_groups_0%
+	dilations
+
+first_55_dilations_0
+x
+
+
+input_43!
+strides
+
+first_55_strides_0#
+weight
+
+node_conv2d_15_weight+
+first_55
+
+
+‡
+
+*
+name
+
+"
+
+first_55c
+const
+input_45_mode_0
+*
+val
+
+	"
+EXACT*%
+name
+
+"
+input_45_mode_0É
+gelu
+mode
+
+input_45_mode_0
+x
+
+
+first_55+
+input_45
+
+
+‡
+
+*
+name
+
+"
+
+input_45k
+const
+first_61_pad_type_0
+*
+val
+
+	"
+valid*)
+name!
+
+"
+first_61_pad_type_0v
+const"
+first_61_strides_0
+
+
+*
+val
+
+
+
+
+*(
+name 
+
+"
+first_61_strides_0p
+const
+first_61_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *$
+name
+
+"
+first_61_pad_0z
+const$
+first_61_dilations_0
+
+
+*
+val
+
+
+
+
+**
+name"
+
+"
+first_61_dilations_0c
+const
+first_61_groups_0
+*
+val
+
+
+*'
+name
+
+"
+first_61_groups_0π
+const5
+second_87_weight_0
+
+8
+‡
+
+*O
+valH
+
+8
+‡
+
+*%
+@model_path/weights/weight.bin¿œ™*(
+name 
+
+"
+second_87_weight_0è
+const 
+second_87_bias_0
+
+
+8*<
+val5
+
+
+8*%
+@model_path/weights/weight.binÄÿ≠*&
+name
+
+"
+second_87_bias_0“
+conv#
+pad_type
+
+first_61_pad_type_0
+pad
+
+first_61_pad_0
+bias
+
+second_87_bias_0
+groups
+
+first_61_groups_0%
+	dilations
+
+first_61_dilations_0
+x
+
+
+input_45!
+strides
+
+first_61_strides_0 
+weight
+
+second_87_weight_0+
+	second_87
+
+
+8
+
+*
+name
+
+"
+	second_87x
+add
+y
+
+	second_87
+x
+
+
+input_41*
+input_47
+
+
+8
+
+*
+name
+
+"
+
+input_47l
+const
+input_49_pad_type_0
+*
+val
+
+
+"
+custom*)
+name!
+
+"
+input_49_pad_type_0p
+const
+input_49_pad_0
+
+
+*!
+val
+
+
+
+
+
+*$
+name
+
+"
+input_49_pad_0c
+const
+input_49_groups_0
+*
+val
+
+
+8*'
+name
+
+"
+input_49_groups_0v
+const"
+input_49_strides_0
+
+
+*
+val
+
+
+
+
+*(
+name 
+
+"
+input_49_strides_0z
+const$
+input_49_dilations_0
+
+
+*
+val
+
+
+
+
+**
+name"
+
+"
+input_49_dilations_0‘
+conv#
+pad_type
+
+input_49_pad_type_0
+pad
+
+input_49_pad_0
+bias
+
+node_Conv_511_bias
+groups
+
+input_49_groups_0%
+	dilations
+
+input_49_dilations_0
+x
+
+
+input_47!
+strides
+
+input_49_strides_0"
+weight
+
+node_Conv_511_weight*
+input_49
+
+
+8
+
+*
+name
+
+"
+
+input_49k
+const
+first_63_pad_type_0
+*
+val
+
+	"
+valid*)
+name!
+
+"
+first_63_pad_type_0v
+const"
+first_63_strides_0
+
+
+*
+val
+
+
+
+
+*(
+name 
+
+"
+first_63_strides_0p
+const
+first_63_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *$
+name
+
+"
+first_63_pad_0z
+const$
+first_63_dilations_0
+
+
+*
+val
+
+
+
+
+**
+name"
+
+"
+first_63_dilations_0c
+const
+first_63_groups_0
+*
+val
+
+
+*'
+name
+
+"
+first_63_groups_0◊
+conv#
+pad_type
+
+first_63_pad_type_0
+pad
+
+first_63_pad_0
+bias
+
+node_conv2d_18_bias
+groups
+
+first_63_groups_0%
+	dilations
+
+first_63_dilations_0
+x
+
+
+input_49!
+strides
+
+first_63_strides_0#
+weight
+
+node_conv2d_18_weight+
+first_63
+
+
+‡
+
+*
+name
+
+"
+
+first_63c
+const
+input_51_mode_0
+*
+val
+
+	"
+EXACT*%
+name
+
+"
+input_51_mode_0É
+gelu
+mode
+
+input_51_mode_0
+x
+
+
+first_63+
+input_51
+
+
+‡
+
+*
+name
+
+"
+
+input_51k
+const
+first_69_pad_type_0
+*
+val
+
+	"
+valid*)
+name!
+
+"
+first_69_pad_type_0v
+const"
+first_69_strides_0
+
+
+*
+val
+
+
+
+
+*(
+name 
+
+"
+first_69_strides_0p
+const
+first_69_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *$
+name
+
+"
+first_69_pad_0z
+const$
+first_69_dilations_0
+
+
+*
+val
+
+
+
+
+**
+name"
+
+"
+first_69_dilations_0c
+const
+first_69_groups_0
+*
+val
+
+
+*'
+name
+
+"
+first_69_groups_0π
+const5
+second_99_weight_0
+
+8
+‡
+
+*O
+valH
+
+8
+‡
+
+*%
+@model_path/weights/weight.bin¿⁄≠*(
+name 
+
+"
+second_99_weight_0è
+const 
+second_99_bias_0
+
+
+8*<
+val5
+
+
+8*%
+@model_path/weights/weight.binÄ„∞*&
+name
+
+"
+second_99_bias_0“
+conv#
+pad_type
+
+first_69_pad_type_0
+pad
+
+first_69_pad_0
+bias
+
+second_99_bias_0
+groups
+
+first_69_groups_0%
+	dilations
+
+first_69_dilations_0
+x
+
+
+input_51!
+strides
+
+first_69_strides_0 
+weight
+
+second_99_weight_0+
+	second_99
+
+
+8
+
+*
+name
+
+"
+	second_99x
+add
+y
+
+	second_99
+x
+
+
+input_47*
+input_53
+
+
+8
+
+*
+name
+
+"
+
+input_53l
+const
+input_55_pad_type_0
+*
+val
+
+
+"
+custom*)
+name!
+
+"
+input_55_pad_type_0p
+const
+input_55_pad_0
+
+
+*!
+val
+
+
+
+
+
+*$
+name
+
+"
+input_55_pad_0c
+const
+input_55_groups_0
+*
+val
+
+
+8*'
+name
+
+"
+input_55_groups_0v
+const"
+input_55_strides_0
+
+
+*
+val
+
+
+
+
+*(
+name 
+
+"
+input_55_strides_0z
+const$
+input_55_dilations_0
+
+
+*
+val
+
+
+
+
+**
+name"
+
+"
+input_55_dilations_0‘
+conv#
+pad_type
+
+input_55_pad_type_0
+pad
+
+input_55_pad_0
+bias
+
+node_Conv_512_bias
+groups
+
+input_55_groups_0%
+	dilations
+
+input_55_dilations_0
+x
+
+
+input_53!
+strides
+
+input_55_strides_0"
+weight
+
+node_Conv_512_weight*
+input_55
+
+
+8
+
+*
+name
+
+"
+
+input_55k
+const
+first_71_pad_type_0
+*
+val
+
+	"
+valid*)
+name!
+
+"
+first_71_pad_type_0v
+const"
+first_71_strides_0
+
+
+*
+val
+
+
+
+
+*(
+name 
+
+"
+first_71_strides_0p
+const
+first_71_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *$
+name
+
+"
+first_71_pad_0z
+const$
+first_71_dilations_0
+
+
+*
+val
+
+
+
+
+**
+name"
+
+"
+first_71_dilations_0c
+const
+first_71_groups_0
+*
+val
+
+
+*'
+name
+
+"
+first_71_groups_0÷
+conv#
+pad_type
+
+first_71_pad_type_0
+pad
+
+first_71_pad_0
+bias
+
+node_conv2d_21_bias
+groups
+
+first_71_groups_0%
+	dilations
+
+first_71_dilations_0
+x
+
+
+input_55!
+strides
+
+first_71_strides_0#
+weight
+
+node_conv2d_21_weight*
+first_71
+
+
+8
+
+*
+name
+
+"
+
+first_71c
+const
+input_57_mode_0
+*
+val
+
+	"
+EXACT*%
+name
+
+"
+input_57_mode_0Ç
+gelu
+mode
+
+input_57_mode_0
+x
+
+
+first_71*
+input_57
+
+
+8
+
+*
+name
+
+"
+
+input_57k
+const
+first_77_pad_type_0
+*
+val
+
+	"
+valid*)
+name!
+
+"
+first_77_pad_type_0v
+const"
+first_77_strides_0
+
+
+*
+val
+
+
+
+
+*(
+name 
+
+"
+first_77_strides_0p
+const
+first_77_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *$
+name
+
+"
+first_77_pad_0z
+const$
+first_77_dilations_0
+
+
+*
+val
+
+
+
+
+**
+name"
+
+"
+first_77_dilations_0c
+const
+first_77_groups_0
+*
+val
+
+
+*'
+name
+
+"
+first_77_groups_0π
+const5
+second_111_weight_0
+
+8
+8
+
+*N
+valG
+
+8
+8
+
+*%
+@model_path/weights/weight.bin¿Â∞*)
+name!
+
+"
+second_111_weight_0ë
+const!
+second_111_bias_0
+
+
+8*<
+val5
+
+
+8*%
+@model_path/weights/weight.binÄ»±*'
+name
+
+"
+second_111_bias_0÷
+conv#
+pad_type
+
+first_77_pad_type_0
+pad
+
+first_77_pad_0
+bias
+
+second_111_bias_0
+groups
+
+first_77_groups_0%
+	dilations
+
+first_77_dilations_0
+x
+
+
+input_57!
+strides
+
+first_77_strides_0!
+weight
+
+second_111_weight_0,
+
+second_111
+
+
+8
+
+* 
+name
+
+"
+
+second_111á
+add
+y
+
+
+second_111
+x
+
+
+input_531
+input_tensor_37
+
+
+8
+
+*%
+name
+
+"
+input_tensor_37a
+const
+var_868
+
+
+*!
+val
+
+
+
+
+
+8ê*
+name
+
+
+"
+op_868é
+reshape
+shape
+	
+var_868
+x
+
+input_tensor_37,
+input_tensor_39
+
+
+8
+ê*%
+name
+
+"
+input_tensor_39`
+const
+var_873
+
+
+* 
+val
+
+
+	
+
+ *
+name
+
+
+"
+op_873ù
+const'
+input_59_weight_0
+
+8
+8*B
+val;
+
+8
+8*%
+@model_path/weights/weight.bin¿ ±*'
+name
+
+"
+input_59_weight_0ç
+const
+input_59_bias_0
+
+
+8*<
+val5
+
+
+8*%
+@model_path/weights/weight.binÄ≠≤*%
+name
+
+"
+input_59_bias_0Ä
+	transpose
+perm
+	
+var_873
+x
+
+input_tensor_39 
+x_9
+
+
+ê
+8*"
+name
+
+"
+transpose_25õ
+linear
+bias
+
+input_59_bias_0
+weight
+
+input_59_weight_0
+x
+
+x_9%
+input_59
+
+
+ê
+8*
+name
+
+"
+
+input_59N
+const
+var_879
+*
+val
+
+
+*
+name
+
+
+"
+op_879g
+const
+var_882
+
+
+*'
+val 
+
+
+
+
+
+ˇˇˇˇˇˇˇˇˇ*
+name
+
+
+"
+op_882ß
+reduce_l2_norm
+axes
+	
+var_882
+	keep_dims
+	
+var_879
+x
+
+
+input_59,
+input_tensor_41
+
+
+ê
+*%
+name
+
+"
+input_tensor_41Q
+const
+var_885
+*
+val
+
+
+
+
+Ãºå+*
+name
+
+
+"
+op_885R
+const
+const_4
+*
+val
+
+
+
+
+ˇˇ*
+name
+
+"	
+const_4é
+clip
+alpha
+	
+var_885
+beta
+	
+const_4
+x
+
+input_tensor_41#
+clip_3
+
+
+ê
+*
+name
+
+
+"
+clip_3ï
+const#
+fill_3
+
+
+ê
+8*I
+valB
+
+
+ê
+8*%
+@model_path/weights/weight.bin¿Ø≤*
+name
+
+
+"
+fill_3r
+mul
+y
+
+
+fill_3
+x
+
+
+clip_3'
+
+second_115
+
+
+ê
+8* 
+name
+
+"
+
+second_115q
+real_div
+y
+
+
+second_115
+x
+
+
+input_59!
+x_11
+
+
+ê
+8*
+name
+
+
+"
+x_11ù
+const'
+input_61_weight_0
+
+8
+8*B
+val;
+
+8
+8*%
+@model_path/weights/weight.binÄåΩ*'
+name
+
+"
+input_61_weight_0ç
+const
+input_61_bias_0
+
+
+8*<
+val5
+
+
+8*%
+@model_path/weights/weight.bin¿ÓΩ*%
+name
+
+"
+input_61_bias_0õ
+linear
+bias
+
+input_61_bias_0
+weight
+
+input_61_weight_0
+x
+
+x_9%
+input_61
+
+
+ê
+8*
+name
+
+"
+
+input_61N
+const
+var_910
+*
+val
+
+
+*
+name
+
+
+"
+op_910g
+const
+var_913
+
+
+*'
+val 
+
+
+
+
+
+ˇˇˇˇˇˇˇˇˇ*
+name
+
+
+"
+op_913ß
+reduce_l2_norm
+axes
+	
+var_913
+	keep_dims
+	
+var_910
+x
+
+
+input_61,
+input_tensor_45
+
+
+ê
+*%
+name
+
+"
+input_tensor_45Q
+const
+var_916
+*
+val
+
+
+
+
+Ãºå+*
+name
+
+
+"
+op_916R
+const
+const_5
+*
+val
+
+
+
+
+ˇˇ*
+name
+
+"	
+const_5é
+clip
+alpha
+	
+var_916
+beta
+	
+const_5
+x
+
+input_tensor_45#
+clip_4
+
+
+ê
+*
+name
+
+
+"
+clip_4r
+mul
+y
+
+
+fill_3
+x
+
+
+clip_4'
+
+second_119
+
+
+ê
+8* 
+name
+
+"
+
+second_119}
+real_div
+y
+
+
+second_119
+x
+
+
+input_61'
+
+second_125
+
+
+ê
+8* 
+name
+
+"
+
+second_125ë
+const!
+transpose_7
+
+
+8*B
+val;
+
+
+8*%
+@model_path/weights/weight.binÄÒΩ*!
+name
+
+"
+transpose_7r
+const
+first_83_bias_0
+
+
+*!
+val
+
+
+
+
+
+
+    *%
+name
+
+"
+first_83_bias_0ñ
+linear
+bias
+
+first_83_bias_0
+weight
+
+transpose_7
+x
+
+x_11%
+first_83
+
+
+ê
+*
+name
+
+"
+
+first_83ä
+mul)
+y$
+"
+ initializers_onnx_initializer_63
+x
+
+
+first_83%
+input_63
+
+
+ê
+*
+name
+
+"
+
+input_63N
+const
+var_937
+*
+val
+
+
+*
+name
+
+
+"
+op_937^
+const
+var_940
+
+
+*
+val
+
+
+
+
+*
+name
+
+
+"
+op_940¶
+reduce_l2_norm
+axes
+	
+var_940
+	keep_dims
+	
+var_937
+x
+
+
+input_63+
+input_tensor_49
+
+
+
+*%
+name
+
+"
+input_tensor_49Q
+const
+var_943
+*
+val
+
+
+
+
+Ãºå+*
+name
+
+
+"
+op_943R
+const
+const_6
+*
+val
+
+
+
+
+ˇˇ*
+name
+
+"	
+const_6ç
+clip
+alpha
+	
+var_943
+beta
+	
+const_6
+x
+
+input_tensor_49"
+clip_5
+
+
+
+*
+name
+
+
+"
+clip_5ï
+const#
+fill_5
+
+
+ê
+*I
+valB
+
+
+ê
+*%
+@model_path/weights/weight.bin¿ÛΩ*
+name
+
+
+"
+fill_5r
+mul
+y
+
+
+fill_5
+x
+
+
+clip_5'
+
+second_123
+
+
+ê
+* 
+name
+
+"
+
+second_123y
+real_div
+y
+
+
+second_123
+x
+
+
+input_63%
+first_85
+
+
+ê
+*
+name
+
+"
+
+first_85|
+mul
+y
+
+x_11
+x
+
+
+first_85,
+input_tensor_53
+
+
+ê
+8*%
+name
+
+"
+input_tensor_53o
+const
+first_87_axes_0
+
+
+*
+val
+
+
+
+
+*%
+name
+
+"
+first_87_axes_0i
+const
+first_87_keep_dims_0
+*
+val
+
+
+**
+name"
+
+"
+first_87_keep_dims_0∞
+
+reduce_sum
+axes
+
+first_87_axes_0%
+	keep_dims
+
+first_87_keep_dims_0
+x
+
+input_tensor_53$
+first_87
+
+
+
+8*
+name
+
+"
+
+first_87l
+mul
+y
+
+
+second_125
+x
+
+
+first_87!
+x_13
+
+
+ê
+8*
+name
+
+
+"
+x_13ù
+const'
+first_91_weight_0
+
+8
+8*B
+val;
+
+8
+8*%
+@model_path/weights/weight.bin¿åæ*'
+name
+
+"
+first_91_weight_0ç
+const
+first_91_bias_0
+
+
+8*<
+val5
+
+
+8*%
+@model_path/weights/weight.binÄÔæ*%
+name
+
+"
+first_91_bias_0ú
+linear
+bias
+
+first_91_bias_0
+weight
+
+first_91_weight_0
+x
+
+x_13%
+first_91
+
+
+ê
+8*
+name
+
+"
+
+first_91f
+add
+y
+
+x_11
+x
+
+
+first_91!
+x_15
+
+
+ê
+8*
+name
+
+
+"
+x_15´
+const.
+input_tensor_55_weight_0
+
+8
+8*B
+val;
+
+8
+8*%
+@model_path/weights/weight.bin¿Òæ*.
+name&
+
+"
+input_tensor_55_weight_0õ
+const&
+input_tensor_55_bias_0
+
+
+8*<
+val5
+
+
+8*%
+@model_path/weights/weight.binÄ‘ø*,
+name$
+
+"
+input_tensor_55_bias_0∏
+linear"
+bias
+
+input_tensor_55_bias_0&
+weight
+
+input_tensor_55_weight_0
+x
+
+x_15,
+input_tensor_55
+
+
+ê
+8*%
+name
+
+"
+input_tensor_55`
+const
+var_982
+
+
+* 
+val
+
+
+	
+
+ *
+name
+
+
+"
+op_982a
+const
+var_994
+
+
+*!
+val
+
+
+
+
+
+8*
+name
+
+
+"
+op_994å
+	transpose
+perm
+	
+var_982
+x
+
+input_tensor_55,
+input_tensor_57
+
+
+8
+ê*"
+name
+
+"
+transpose_24Ö
+reshape
+shape
+	
+var_994
+x
+
+input_tensor_57*
+first_95
+
+
+8
+
+*
+name
+
+"
+
+first_95ì
+mul)
+y$
+"
+ initializers_onnx_initializer_74
+x
+
+
+first_95,
+
+second_133
+
+
+8
+
+* 
+name
+
+"
+
+second_133Ä
+add
+y
+
+
+second_133
+x
+
+input_tensor_37*
+input_65
+
+
+8
+
+*
+name
+
+"
+
+input_65S
+const
+var_1000
+*
+val
+
+
+
+
+¨≈'7*
+name
+
+"	
+op_1000¢
+
+batch_normH
+mean@
+>
+<node__native_batch_norm_legit_no_training_10__0_running_mean
+epsilon
+
+
+var_1000@
+beta8
+6
+4node__native_batch_norm_legit_no_training_10__0_biasC
+gamma:
+8
+6node__native_batch_norm_legit_no_training_10__0_weight
+x
+
+
+input_65K
+variance?
+=
+;node__native_batch_norm_legit_no_training_10__0_running_var*
+input_67
+
+
+8
+
+*
+name
+
+"
+
+input_67k
+const
+first_97_pad_type_0
+*
+val
+
+	"
+valid*)
+name!
+
+"
+first_97_pad_type_0v
+const"
+first_97_strides_0
+
+
+*
+val
+
+
+
+
+*(
+name 
+
+"
+first_97_strides_0p
+const
+first_97_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *$
+name
+
+"
+first_97_pad_0z
+const$
+first_97_dilations_0
+
+
+*
+val
+
+
+
+
+**
+name"
+
+"
+first_97_dilations_0c
+const
+first_97_groups_0
+*
+val
+
+
+*'
+name
+
+"
+first_97_groups_0◊
+conv#
+pad_type
+
+first_97_pad_type_0
+pad
+
+first_97_pad_0
+bias
+
+node_conv2d_23_bias
+groups
+
+first_97_groups_0%
+	dilations
+
+first_97_dilations_0
+x
+
+
+input_67!
+strides
+
+first_97_strides_0#
+weight
+
+node_conv2d_23_weight+
+first_97
+
+
+‡
+
+*
+name
+
+"
+
+first_97c
+const
+input_69_mode_0
+*
+val
+
+	"
+EXACT*%
+name
+
+"
+input_69_mode_0É
+gelu
+mode
+
+input_69_mode_0
+x
+
+
+first_97+
+input_69
+
+
+‡
+
+*
+name
+
+"
+
+input_69m
+const
+first_103_pad_type_0
+*
+val
+
+	"
+valid**
+name"
+
+"
+first_103_pad_type_0x
+const#
+first_103_strides_0
+
+
+*
+val
+
+
+
+
+*)
+name!
+
+"
+first_103_strides_0r
+const
+first_103_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *%
+name
+
+"
+first_103_pad_0|
+const%
+first_103_dilations_0
+
+
+*
+val
+
+
+
+
+*+
+name#
+
+"
+first_103_dilations_0e
+const
+first_103_groups_0
+*
+val
+
+
+*(
+name 
+
+"
+first_103_groups_0ª
+const6
+second_145_weight_0
+
+8
+‡
+
+*O
+valH
+
+8
+‡
+
+*%
+@model_path/weights/weight.bin¿÷ø*)
+name!
+
+"
+second_145_weight_0ë
+const!
+second_145_bias_0
+
+
+8*<
+val5
+
+
+8*%
+@model_path/weights/weight.binÄﬂ¬*'
+name
+
+"
+second_145_bias_0€
+conv$
+pad_type
+
+first_103_pad_type_0
+pad
+
+first_103_pad_0
+bias
+
+second_145_bias_0 
+groups
+
+first_103_groups_0&
+	dilations
+
+first_103_dilations_0
+x
+
+
+input_69"
+strides
+
+first_103_strides_0!
+weight
+
+second_145_weight_0,
+
+second_145
+
+
+8
+
+* 
+name
+
+"
+
+second_145y
+add
+y
+
+
+second_145
+x
+
+
+input_65*
+input_71
+
+
+8
+
+*
+name
+
+"
+
+input_71l
+const
+input_73_pad_type_0
+*
+val
+
+
+"
+custom*)
+name!
+
+"
+input_73_pad_type_0p
+const
+input_73_pad_0
+
+
+*!
+val
+
+
+
+
+
+*$
+name
+
+"
+input_73_pad_0v
+const"
+input_73_strides_0
+
+
+*
+val
+
+
+
+
+*(
+name 
+
+"
+input_73_strides_0z
+const$
+input_73_dilations_0
+
+
+*
+val
+
+
+
+
+**
+name"
+
+"
+input_73_dilations_0c
+const
+input_73_groups_0
+*
+val
+
+
+*'
+name
+
+"
+input_73_groups_0‘
+conv#
+pad_type
+
+input_73_pad_type_0
+pad
+
+input_73_pad_0
+bias
+
+node_Conv_518_bias
+groups
+
+input_73_groups_0%
+	dilations
+
+input_73_dilations_0
+x
+
+
+input_71!
+strides
+
+input_73_strides_0"
+weight
+
+node_Conv_518_weight*
+input_73
+
+
+p
+
+*
+name
+
+"
+
+input_73l
+const
+input_75_pad_type_0
+*
+val
+
+
+"
+custom*)
+name!
+
+"
+input_75_pad_type_0p
+const
+input_75_pad_0
+
+
+*!
+val
+
+
+
+
+
+*$
+name
+
+"
+input_75_pad_0c
+const
+input_75_groups_0
+*
+val
+
+
+p*'
+name
+
+"
+input_75_groups_0v
+const"
+input_75_strides_0
+
+
+*
+val
+
+
+
+
+*(
+name 
+
+"
+input_75_strides_0z
+const$
+input_75_dilations_0
+
+
+*
+val
+
+
+
+
+**
+name"
+
+"
+input_75_dilations_0‘
+conv#
+pad_type
+
+input_75_pad_type_0
+pad
+
+input_75_pad_0
+bias
+
+node_Conv_519_bias
+groups
+
+input_75_groups_0%
+	dilations
+
+input_75_dilations_0
+x
+
+
+input_73!
+strides
+
+input_75_strides_0"
+weight
+
+node_Conv_519_weight*
+input_75
+
+
+p
+
+*
+name
+
+"
+
+input_75m
+const
+first_105_pad_type_0
+*
+val
+
+	"
+valid**
+name"
+
+"
+first_105_pad_type_0x
+const#
+first_105_strides_0
+
+
+*
+val
+
+
+
+
+*)
+name!
+
+"
+first_105_strides_0r
+const
+first_105_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *%
+name
+
+"
+first_105_pad_0|
+const%
+first_105_dilations_0
+
+
+*
+val
+
+
+
+
+*+
+name#
+
+"
+first_105_dilations_0e
+const
+first_105_groups_0
+*
+val
+
+
+*(
+name 
+
+"
+first_105_groups_0ﬁ
+conv$
+pad_type
+
+first_105_pad_type_0
+pad
+
+first_105_pad_0
+bias
+
+node_conv2d_27_bias 
+groups
+
+first_105_groups_0&
+	dilations
+
+first_105_dilations_0
+x
+
+
+input_75"
+strides
+
+first_105_strides_0#
+weight
+
+node_conv2d_27_weight,
+	first_105
+
+
+¿
+
+*
+name
+
+"
+	first_105c
+const
+input_77_mode_0
+*
+val
+
+	"
+EXACT*%
+name
+
+"
+input_77_mode_0Ñ
+gelu
+mode
+
+input_77_mode_0
+x
+
+	first_105+
+input_77
+
+
+¿
+
+*
+name
+
+"
+
+input_77m
+const
+first_111_pad_type_0
+*
+val
+
+	"
+valid**
+name"
+
+"
+first_111_pad_type_0x
+const#
+first_111_strides_0
+
+
+*
+val
+
+
+
+
+*)
+name!
+
+"
+first_111_strides_0r
+const
+first_111_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *%
+name
+
+"
+first_111_pad_0|
+const%
+first_111_dilations_0
+
+
+*
+val
+
+
+
+
+*+
+name#
+
+"
+first_111_dilations_0e
+const
+first_111_groups_0
+*
+val
+
+
+*(
+name 
+
+"
+first_111_groups_0ª
+const6
+second_157_weight_0
+
+p
+¿
+
+*O
+valH
+
+p
+¿
+
+*%
+@model_path/weights/weight.bin¿·¬*)
+name!
+
+"
+second_157_weight_0ë
+const!
+second_157_bias_0
+
+
+p*<
+val5
+
+
+p*%
+@model_path/weights/weight.binÄÇœ*'
+name
+
+"
+second_157_bias_0€
+conv$
+pad_type
+
+first_111_pad_type_0
+pad
+
+first_111_pad_0
+bias
+
+second_157_bias_0 
+groups
+
+first_111_groups_0&
+	dilations
+
+first_111_dilations_0
+x
+
+
+input_77"
+strides
+
+first_111_strides_0!
+weight
+
+second_157_weight_0,
+
+second_157
+
+
+p
+
+* 
+name
+
+"
+
+second_157y
+add
+y
+
+
+second_157
+x
+
+
+input_73*
+input_79
+
+
+p
+
+*
+name
+
+"
+
+input_79l
+const
+input_81_pad_type_0
+*
+val
+
+
+"
+custom*)
+name!
+
+"
+input_81_pad_type_0p
+const
+input_81_pad_0
+
+
+*!
+val
+
+
+
+
+
+*$
+name
+
+"
+input_81_pad_0c
+const
+input_81_groups_0
+*
+val
+
+
+p*'
+name
+
+"
+input_81_groups_0v
+const"
+input_81_strides_0
+
+
+*
+val
+
+
+
+
+*(
+name 
+
+"
+input_81_strides_0z
+const$
+input_81_dilations_0
+
+
+*
+val
+
+
+
+
+**
+name"
+
+"
+input_81_dilations_0‘
+conv#
+pad_type
+
+input_81_pad_type_0
+pad
+
+input_81_pad_0
+bias
+
+node_Conv_520_bias
+groups
+
+input_81_groups_0%
+	dilations
+
+input_81_dilations_0
+x
+
+
+input_79!
+strides
+
+input_81_strides_0"
+weight
+
+node_Conv_520_weight*
+input_81
+
+
+p
+
+*
+name
+
+"
+
+input_81m
+const
+first_113_pad_type_0
+*
+val
+
+	"
+valid**
+name"
+
+"
+first_113_pad_type_0x
+const#
+first_113_strides_0
+
+
+*
+val
+
+
+
+
+*)
+name!
+
+"
+first_113_strides_0r
+const
+first_113_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *%
+name
+
+"
+first_113_pad_0|
+const%
+first_113_dilations_0
+
+
+*
+val
+
+
+
+
+*+
+name#
+
+"
+first_113_dilations_0e
+const
+first_113_groups_0
+*
+val
+
+
+*(
+name 
+
+"
+first_113_groups_0ﬁ
+conv$
+pad_type
+
+first_113_pad_type_0
+pad
+
+first_113_pad_0
+bias
+
+node_conv2d_30_bias 
+groups
+
+first_113_groups_0&
+	dilations
+
+first_113_dilations_0
+x
+
+
+input_81"
+strides
+
+first_113_strides_0#
+weight
+
+node_conv2d_30_weight,
+	first_113
+
+
+¿
+
+*
+name
+
+"
+	first_113c
+const
+input_83_mode_0
+*
+val
+
+	"
+EXACT*%
+name
+
+"
+input_83_mode_0Ñ
+gelu
+mode
+
+input_83_mode_0
+x
+
+	first_113+
+input_83
+
+
+¿
+
+*
+name
+
+"
+
+input_83m
+const
+first_119_pad_type_0
+*
+val
+
+	"
+valid**
+name"
+
+"
+first_119_pad_type_0x
+const#
+first_119_strides_0
+
+
+*
+val
+
+
+
+
+*)
+name!
+
+"
+first_119_strides_0r
+const
+first_119_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *%
+name
+
+"
+first_119_pad_0|
+const%
+first_119_dilations_0
+
+
+*
+val
+
+
+
+
+*+
+name#
+
+"
+first_119_dilations_0e
+const
+first_119_groups_0
+*
+val
+
+
+*(
+name 
+
+"
+first_119_groups_0ª
+const6
+second_169_weight_0
+
+p
+¿
+
+*O
+valH
+
+p
+¿
+
+*%
+@model_path/weights/weight.binÄÜœ*)
+name!
+
+"
+second_169_weight_0ë
+const!
+second_169_bias_0
+
+
+p*<
+val5
+
+
+p*%
+@model_path/weights/weight.bin¿¶€*'
+name
+
+"
+second_169_bias_0€
+conv$
+pad_type
+
+first_119_pad_type_0
+pad
+
+first_119_pad_0
+bias
+
+second_169_bias_0 
+groups
+
+first_119_groups_0&
+	dilations
+
+first_119_dilations_0
+x
+
+
+input_83"
+strides
+
+first_119_strides_0!
+weight
+
+second_169_weight_0,
+
+second_169
+
+
+p
+
+* 
+name
+
+"
+
+second_169y
+add
+y
+
+
+second_169
+x
+
+
+input_79*
+input_85
+
+
+p
+
+*
+name
+
+"
+
+input_85l
+const
+input_87_pad_type_0
+*
+val
+
+
+"
+custom*)
+name!
+
+"
+input_87_pad_type_0p
+const
+input_87_pad_0
+
+
+*!
+val
+
+
+
+
+
+*$
+name
+
+"
+input_87_pad_0c
+const
+input_87_groups_0
+*
+val
+
+
+p*'
+name
+
+"
+input_87_groups_0v
+const"
+input_87_strides_0
+
+
+*
+val
+
+
+
+
+*(
+name 
+
+"
+input_87_strides_0z
+const$
+input_87_dilations_0
+
+
+*
+val
+
+
+
+
+**
+name"
+
+"
+input_87_dilations_0‘
+conv#
+pad_type
+
+input_87_pad_type_0
+pad
+
+input_87_pad_0
+bias
+
+node_Conv_521_bias
+groups
+
+input_87_groups_0%
+	dilations
+
+input_87_dilations_0
+x
+
+
+input_85!
+strides
+
+input_87_strides_0"
+weight
+
+node_Conv_521_weight*
+input_87
+
+
+p
+
+*
+name
+
+"
+
+input_87m
+const
+first_121_pad_type_0
+*
+val
+
+	"
+valid**
+name"
+
+"
+first_121_pad_type_0x
+const#
+first_121_strides_0
+
+
+*
+val
+
+
+
+
+*)
+name!
+
+"
+first_121_strides_0r
+const
+first_121_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *%
+name
+
+"
+first_121_pad_0|
+const%
+first_121_dilations_0
+
+
+*
+val
+
+
+
+
+*+
+name#
+
+"
+first_121_dilations_0e
+const
+first_121_groups_0
+*
+val
+
+
+*(
+name 
+
+"
+first_121_groups_0ﬁ
+conv$
+pad_type
+
+first_121_pad_type_0
+pad
+
+first_121_pad_0
+bias
+
+node_conv2d_33_bias 
+groups
+
+first_121_groups_0&
+	dilations
+
+first_121_dilations_0
+x
+
+
+input_87"
+strides
+
+first_121_strides_0#
+weight
+
+node_conv2d_33_weight,
+	first_121
+
+
+¿
+
+*
+name
+
+"
+	first_121c
+const
+input_89_mode_0
+*
+val
+
+	"
+EXACT*%
+name
+
+"
+input_89_mode_0Ñ
+gelu
+mode
+
+input_89_mode_0
+x
+
+	first_121+
+input_89
+
+
+¿
+
+*
+name
+
+"
+
+input_89m
+const
+first_127_pad_type_0
+*
+val
+
+	"
+valid**
+name"
+
+"
+first_127_pad_type_0x
+const#
+first_127_strides_0
+
+
+*
+val
+
+
+
+
+*)
+name!
+
+"
+first_127_strides_0r
+const
+first_127_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *%
+name
+
+"
+first_127_pad_0|
+const%
+first_127_dilations_0
+
+
+*
+val
+
+
+
+
+*+
+name#
+
+"
+first_127_dilations_0e
+const
+first_127_groups_0
+*
+val
+
+
+*(
+name 
+
+"
+first_127_groups_0ª
+const6
+second_181_weight_0
+
+p
+¿
+
+*O
+valH
+
+p
+¿
+
+*%
+@model_path/weights/weight.bin¿™€*)
+name!
+
+"
+second_181_weight_0ë
+const!
+second_181_bias_0
+
+
+p*<
+val5
+
+
+p*%
+@model_path/weights/weight.binÄÀÁ*'
+name
+
+"
+second_181_bias_0€
+conv$
+pad_type
+
+first_127_pad_type_0
+pad
+
+first_127_pad_0
+bias
+
+second_181_bias_0 
+groups
+
+first_127_groups_0&
+	dilations
+
+first_127_dilations_0
+x
+
+
+input_89"
+strides
+
+first_127_strides_0!
+weight
+
+second_181_weight_0,
+
+second_181
+
+
+p
+
+* 
+name
+
+"
+
+second_181y
+add
+y
+
+
+second_181
+x
+
+
+input_85*
+input_91
+
+
+p
+
+*
+name
+
+"
+
+input_91l
+const
+input_93_pad_type_0
+*
+val
+
+
+"
+custom*)
+name!
+
+"
+input_93_pad_type_0p
+const
+input_93_pad_0
+
+
+*!
+val
+
+
+
+
+
+*$
+name
+
+"
+input_93_pad_0c
+const
+input_93_groups_0
+*
+val
+
+
+p*'
+name
+
+"
+input_93_groups_0v
+const"
+input_93_strides_0
+
+
+*
+val
+
+
+
+
+*(
+name 
+
+"
+input_93_strides_0z
+const$
+input_93_dilations_0
+
+
+*
+val
+
+
+
+
+**
+name"
+
+"
+input_93_dilations_0‘
+conv#
+pad_type
+
+input_93_pad_type_0
+pad
+
+input_93_pad_0
+bias
+
+node_Conv_522_bias
+groups
+
+input_93_groups_0%
+	dilations
+
+input_93_dilations_0
+x
+
+
+input_91!
+strides
+
+input_93_strides_0"
+weight
+
+node_Conv_522_weight*
+input_93
+
+
+p
+
+*
+name
+
+"
+
+input_93m
+const
+first_129_pad_type_0
+*
+val
+
+	"
+valid**
+name"
+
+"
+first_129_pad_type_0x
+const#
+first_129_strides_0
+
+
+*
+val
+
+
+
+
+*)
+name!
+
+"
+first_129_strides_0r
+const
+first_129_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *%
+name
+
+"
+first_129_pad_0|
+const%
+first_129_dilations_0
+
+
+*
+val
+
+
+
+
+*+
+name#
+
+"
+first_129_dilations_0e
+const
+first_129_groups_0
+*
+val
+
+
+*(
+name 
+
+"
+first_129_groups_0ﬁ
+conv$
+pad_type
+
+first_129_pad_type_0
+pad
+
+first_129_pad_0
+bias
+
+node_conv2d_36_bias 
+groups
+
+first_129_groups_0&
+	dilations
+
+first_129_dilations_0
+x
+
+
+input_93"
+strides
+
+first_129_strides_0#
+weight
+
+node_conv2d_36_weight,
+	first_129
+
+
+¿
+
+*
+name
+
+"
+	first_129c
+const
+input_95_mode_0
+*
+val
+
+	"
+EXACT*%
+name
+
+"
+input_95_mode_0Ñ
+gelu
+mode
+
+input_95_mode_0
+x
+
+	first_129+
+input_95
+
+
+¿
+
+*
+name
+
+"
+
+input_95m
+const
+first_135_pad_type_0
+*
+val
+
+	"
+valid**
+name"
+
+"
+first_135_pad_type_0x
+const#
+first_135_strides_0
+
+
+*
+val
+
+
+
+
+*)
+name!
+
+"
+first_135_strides_0r
+const
+first_135_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *%
+name
+
+"
+first_135_pad_0|
+const%
+first_135_dilations_0
+
+
+*
+val
+
+
+
+
+*+
+name#
+
+"
+first_135_dilations_0e
+const
+first_135_groups_0
+*
+val
+
+
+*(
+name 
+
+"
+first_135_groups_0ª
+const6
+second_193_weight_0
+
+p
+¿
+
+*O
+valH
+
+p
+¿
+
+*%
+@model_path/weights/weight.binÄœÁ*)
+name!
+
+"
+second_193_weight_0ë
+const!
+second_193_bias_0
+
+
+p*<
+val5
+
+
+p*%
+@model_path/weights/weight.bin¿ÔÛ*'
+name
+
+"
+second_193_bias_0€
+conv$
+pad_type
+
+first_135_pad_type_0
+pad
+
+first_135_pad_0
+bias
+
+second_193_bias_0 
+groups
+
+first_135_groups_0&
+	dilations
+
+first_135_dilations_0
+x
+
+
+input_95"
+strides
+
+first_135_strides_0!
+weight
+
+second_193_weight_0,
+
+second_193
+
+
+p
+
+* 
+name
+
+"
+
+second_193y
+add
+y
+
+
+second_193
+x
+
+
+input_91*
+input_97
+
+
+p
+
+*
+name
+
+"
+
+input_97l
+const
+input_99_pad_type_0
+*
+val
+
+
+"
+custom*)
+name!
+
+"
+input_99_pad_type_0p
+const
+input_99_pad_0
+
+
+*!
+val
+
+
+
+
+
+*$
+name
+
+"
+input_99_pad_0c
+const
+input_99_groups_0
+*
+val
+
+
+p*'
+name
+
+"
+input_99_groups_0v
+const"
+input_99_strides_0
+
+
+*
+val
+
+
+
+
+*(
+name 
+
+"
+input_99_strides_0z
+const$
+input_99_dilations_0
+
+
+*
+val
+
+
+
+
+**
+name"
+
+"
+input_99_dilations_0‘
+conv#
+pad_type
+
+input_99_pad_type_0
+pad
+
+input_99_pad_0
+bias
+
+node_Conv_523_bias
+groups
+
+input_99_groups_0%
+	dilations
+
+input_99_dilations_0
+x
+
+
+input_97!
+strides
+
+input_99_strides_0"
+weight
+
+node_Conv_523_weight*
+input_99
+
+
+p
+
+*
+name
+
+"
+
+input_99m
+const
+first_137_pad_type_0
+*
+val
+
+	"
+valid**
+name"
+
+"
+first_137_pad_type_0x
+const#
+first_137_strides_0
+
+
+*
+val
+
+
+
+
+*)
+name!
+
+"
+first_137_strides_0r
+const
+first_137_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *%
+name
+
+"
+first_137_pad_0|
+const%
+first_137_dilations_0
+
+
+*
+val
+
+
+
+
+*+
+name#
+
+"
+first_137_dilations_0e
+const
+first_137_groups_0
+*
+val
+
+
+*(
+name 
+
+"
+first_137_groups_0ﬁ
+conv$
+pad_type
+
+first_137_pad_type_0
+pad
+
+first_137_pad_0
+bias
+
+node_conv2d_39_bias 
+groups
+
+first_137_groups_0&
+	dilations
+
+first_137_dilations_0
+x
+
+
+input_99"
+strides
+
+first_137_strides_0#
+weight
+
+node_conv2d_39_weight,
+	first_137
+
+
+¿
+
+*
+name
+
+"
+	first_137e
+const
+input_101_mode_0
+*
+val
+
+	"
+EXACT*&
+name
+
+"
+input_101_mode_0á
+gelu
+mode
+
+input_101_mode_0
+x
+
+	first_137,
+	input_101
+
+
+¿
+
+*
+name
+
+"
+	input_101m
+const
+first_143_pad_type_0
+*
+val
+
+	"
+valid**
+name"
+
+"
+first_143_pad_type_0x
+const#
+first_143_strides_0
+
+
+*
+val
+
+
+
+
+*)
+name!
+
+"
+first_143_strides_0r
+const
+first_143_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *%
+name
+
+"
+first_143_pad_0|
+const%
+first_143_dilations_0
+
+
+*
+val
+
+
+
+
+*+
+name#
+
+"
+first_143_dilations_0e
+const
+first_143_groups_0
+*
+val
+
+
+*(
+name 
+
+"
+first_143_groups_0ª
+const6
+second_205_weight_0
+
+p
+¿
+
+*O
+valH
+
+p
+¿
+
+*%
+@model_path/weights/weight.bin¿ÛÛ*)
+name!
+
+"
+second_205_weight_0ë
+const!
+second_205_bias_0
+
+
+p*<
+val5
+
+
+p*%
+@model_path/weights/weight.binÄîÄ*'
+name
+
+"
+second_205_bias_0‹
+conv$
+pad_type
+
+first_143_pad_type_0
+pad
+
+first_143_pad_0
+bias
+
+second_205_bias_0 
+groups
+
+first_143_groups_0&
+	dilations
+
+first_143_dilations_0
+x
+
+	input_101"
+strides
+
+first_143_strides_0!
+weight
+
+second_205_weight_0,
+
+second_205
+
+
+p
+
+* 
+name
+
+"
+
+second_205{
+add
+y
+
+
+second_205
+x
+
+
+input_97+
+	input_103
+
+
+p
+
+*
+name
+
+"
+	input_103n
+const
+input_105_pad_type_0
+*
+val
+
+
+"
+custom**
+name"
+
+"
+input_105_pad_type_0r
+const
+input_105_pad_0
+
+
+*!
+val
+
+
+
+
+
+*%
+name
+
+"
+input_105_pad_0e
+const
+input_105_groups_0
+*
+val
+
+
+p*(
+name 
+
+"
+input_105_groups_0x
+const#
+input_105_strides_0
+
+
+*
+val
+
+
+
+
+*)
+name!
+
+"
+input_105_strides_0|
+const%
+input_105_dilations_0
+
+
+*
+val
+
+
+
+
+*+
+name#
+
+"
+input_105_dilations_0‹
+conv$
+pad_type
+
+input_105_pad_type_0
+pad
+
+input_105_pad_0
+bias
+
+node_Conv_524_bias 
+groups
+
+input_105_groups_0&
+	dilations
+
+input_105_dilations_0
+x
+
+	input_103"
+strides
+
+input_105_strides_0"
+weight
+
+node_Conv_524_weight+
+	input_105
+
+
+p
+
+*
+name
+
+"
+	input_105m
+const
+first_145_pad_type_0
+*
+val
+
+	"
+valid**
+name"
+
+"
+first_145_pad_type_0x
+const#
+first_145_strides_0
+
+
+*
+val
+
+
+
+
+*)
+name!
+
+"
+first_145_strides_0r
+const
+first_145_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *%
+name
+
+"
+first_145_pad_0|
+const%
+first_145_dilations_0
+
+
+*
+val
+
+
+
+
+*+
+name#
+
+"
+first_145_dilations_0e
+const
+first_145_groups_0
+*
+val
+
+
+*(
+name 
+
+"
+first_145_groups_0ﬁ
+conv$
+pad_type
+
+first_145_pad_type_0
+pad
+
+first_145_pad_0
+bias
+
+node_conv2d_42_bias 
+groups
+
+first_145_groups_0&
+	dilations
+
+first_145_dilations_0
+x
+
+	input_105"
+strides
+
+first_145_strides_0#
+weight
+
+node_conv2d_42_weight+
+	first_145
+
+
+p
+
+*
+name
+
+"
+	first_145e
+const
+input_107_mode_0
+*
+val
+
+	"
+EXACT*&
+name
+
+"
+input_107_mode_0Ü
+gelu
+mode
+
+input_107_mode_0
+x
+
+	first_145+
+	input_107
+
+
+p
+
+*
+name
+
+"
+	input_107m
+const
+first_151_pad_type_0
+*
+val
+
+	"
+valid**
+name"
+
+"
+first_151_pad_type_0x
+const#
+first_151_strides_0
+
+
+*
+val
+
+
+
+
+*)
+name!
+
+"
+first_151_strides_0r
+const
+first_151_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *%
+name
+
+"
+first_151_pad_0|
+const%
+first_151_dilations_0
+
+
+*
+val
+
+
+
+
+*+
+name#
+
+"
+first_151_dilations_0e
+const
+first_151_groups_0
+*
+val
+
+
+*(
+name 
+
+"
+first_151_groups_0π
+const5
+second_217_weight_0
+
+p
+p
+
+*N
+valG
+
+p
+p
+
+*%
+@model_path/weights/weight.binÄòÄ*)
+name!
+
+"
+second_217_weight_0ë
+const!
+second_217_bias_0
+
+
+p*<
+val5
+
+
+p*%
+@model_path/weights/weight.bin¿†É*'
+name
+
+"
+second_217_bias_0‹
+conv$
+pad_type
+
+first_151_pad_type_0
+pad
+
+first_151_pad_0
+bias
+
+second_217_bias_0 
+groups
+
+first_151_groups_0&
+	dilations
+
+first_151_dilations_0
+x
+
+	input_107"
+strides
+
+first_151_strides_0!
+weight
+
+second_217_weight_0,
+
+second_217
+
+
+p
+
+* 
+name
+
+"
+
+second_217à
+add
+y
+
+
+second_217
+x
+
+	input_1031
+input_tensor_73
+
+
+p
+
+*%
+name
+
+"
+input_tensor_73c
+const
+var_1317
+
+
+*!
+val
+
+
+
+
+
+pƒ*
+name
+
+"	
+op_1317è
+reshape
+shape
+
+
+var_1317
+x
+
+input_tensor_73,
+input_tensor_75
+
+
+p
+ƒ*%
+name
+
+"
+input_tensor_75b
+const
+var_1322
+
+
+* 
+val
+
+
+	
+
+ *
+name
+
+"	
+op_1322ü
+const(
+input_109_weight_0
+
+p
+p*B
+val;
+
+p
+p*%
+@model_path/weights/weight.bin¿§É*(
+name 
+
+"
+input_109_weight_0è
+const 
+input_109_bias_0
+
+
+p*<
+val5
+
+
+p*%
+@model_path/weights/weight.binÄ≠Ü*&
+name
+
+"
+input_109_bias_0Ç
+	transpose
+perm
+
+
+var_1322
+x
+
+input_tensor_75!
+x_17
+
+
+ƒ
+p*"
+name
+
+"
+transpose_23†
+linear
+bias
+
+input_109_bias_0 
+weight
+
+input_109_weight_0
+x
+
+x_17&
+	input_109
+
+
+ƒ
+p*
+name
+
+"
+	input_109P
+const
+var_1328
+*
+val
+
+
+*
+name
+
+"	
+op_1328i
+const
+var_1331
+
+
+*'
+val 
+
+
+
+
+
+ˇˇˇˇˇˇˇˇˇ*
+name
+
+"	
+op_1331™
+reduce_l2_norm
+axes
+
+
+var_1331
+	keep_dims
+
+
+var_1328
+x
+
+	input_109,
+input_tensor_77
+
+
+ƒ
+*%
+name
+
+"
+input_tensor_77S
+const
+var_1334
+*
+val
+
+
+
+
+Ãºå+*
+name
+
+"	
+op_1334R
+const
+const_7
+*
+val
+
+
+
+
+ˇˇ*
+name
+
+"	
+const_7è
+clip
+alpha
+
+
+var_1334
+beta
+	
+const_7
+x
+
+input_tensor_77#
+clip_6
+
+
+ƒ
+*
+name
+
+
+"
+clip_6ï
+const#
+fill_6
+
+
+ƒ
+p*I
+valB
+
+
+ƒ
+p*%
+@model_path/weights/weight.binÄ±Ü*
+name
+
+
+"
+fill_6r
+mul
+y
+
+
+fill_6
+x
+
+
+clip_6'
+
+second_221
+
+
+ƒ
+p* 
+name
+
+"
+
+second_221r
+real_div
+y
+
+
+second_221
+x
+
+	input_109!
+x_19
+
+
+ƒ
+p*
+name
+
+
+"
+x_19ü
+const(
+input_111_weight_0
+
+p
+p*B
+val;
+
+p
+p*%
+@model_path/weights/weight.bin¿ﬂã*(
+name 
+
+"
+input_111_weight_0è
+const 
+input_111_bias_0
+
+
+p*<
+val5
+
+
+p*%
+@model_path/weights/weight.binÄËé*&
+name
+
+"
+input_111_bias_0†
+linear
+bias
+
+input_111_bias_0 
+weight
+
+input_111_weight_0
+x
+
+x_17&
+	input_111
+
+
+ƒ
+p*
+name
+
+"
+	input_111P
+const
+var_1359
+*
+val
+
+
+*
+name
+
+"	
+op_1359i
+const
+var_1362
+
+
+*'
+val 
+
+
+
+
+
+ˇˇˇˇˇˇˇˇˇ*
+name
+
+"	
+op_1362™
+reduce_l2_norm
+axes
+
+
+var_1362
+	keep_dims
+
+
+var_1359
+x
+
+	input_111,
+input_tensor_81
+
+
+ƒ
+*%
+name
+
+"
+input_tensor_81S
+const
+var_1365
+*
+val
+
+
+
+
+Ãºå+*
+name
+
+"	
+op_1365R
+const
+const_8
+*
+val
+
+
+
+
+ˇˇ*
+name
+
+"	
+const_8è
+clip
+alpha
+
+
+var_1365
+beta
+	
+const_8
+x
+
+input_tensor_81#
+clip_7
+
+
+ƒ
+*
+name
+
+
+"
+clip_7r
+mul
+y
+
+
+fill_6
+x
+
+
+clip_7'
+
+second_225
+
+
+ƒ
+p* 
+name
+
+"
+
+second_225~
+real_div
+y
+
+
+second_225
+x
+
+	input_111'
+
+second_231
+
+
+ƒ
+p* 
+name
+
+"
+
+second_231ì
+const"
+transpose_12
+
+
+p*B
+val;
+
+
+p*%
+@model_path/weights/weight.binÄÏé*"
+name
+
+"
+transpose_12t
+const 
+first_157_bias_0
+
+
+*!
+val
+
+
+
+
+
+
+    *&
+name
+
+"
+first_157_bias_0ö
+linear
+bias
+
+first_157_bias_0
+weight
+
+transpose_12
+x
+
+x_19&
+	first_157
+
+
+ƒ
+*
+name
+
+"
+	first_157é
+mul*
+y%
+#
+!initializers_onnx_initializer_113
+x
+
+	first_157&
+	input_113
+
+
+ƒ
+*
+name
+
+"
+	input_113P
+const
+var_1386
+*
+val
+
+
+*
+name
+
+"	
+op_1386`
+const
+var_1389
+
+
+*
+val
+
+
+
+
+*
+name
+
+"	
+op_1389©
+reduce_l2_norm
+axes
+
+
+var_1389
+	keep_dims
+
+
+var_1386
+x
+
+	input_113+
+input_tensor_85
+
+
+
+*%
+name
+
+"
+input_tensor_85S
+const
+var_1392
+*
+val
+
+
+
+
+Ãºå+*
+name
+
+"	
+op_1392R
+const
+const_9
+*
+val
+
+
+
+
+ˇˇ*
+name
+
+"	
+const_9é
+clip
+alpha
+
+
+var_1392
+beta
+	
+const_9
+x
+
+input_tensor_85"
+clip_8
+
+
+
+*
+name
+
+
+"
+clip_8ï
+const#
+fill_8
+
+
+ƒ
+*I
+valB
+
+
+ƒ
+*%
+@model_path/weights/weight.binÄé*
+name
+
+
+"
+fill_8r
+mul
+y
+
+
+fill_8
+x
+
+
+clip_8'
+
+second_229
+
+
+ƒ
+* 
+name
+
+"
+
+second_229|
+real_div
+y
+
+
+second_229
+x
+
+	input_113&
+	first_159
+
+
+ƒ
+*
+name
+
+"
+	first_159}
+mul
+y
+
+x_19
+x
+
+	first_159,
+input_tensor_89
+
+
+ƒ
+p*%
+name
+
+"
+input_tensor_89q
+const 
+first_161_axes_0
+
+
+*
+val
+
+
+
+
+*&
+name
+
+"
+first_161_axes_0k
+const
+first_161_keep_dims_0
+*
+val
+
+
+*+
+name#
+
+"
+first_161_keep_dims_0¥
+
+reduce_sum
+axes
+
+first_161_axes_0&
+	keep_dims
+
+first_161_keep_dims_0
+x
+
+input_tensor_89%
+	first_161
+
+
+
+p*
+name
+
+"
+	first_161m
+mul
+y
+
+
+second_231
+x
+
+	first_161!
+x_21
+
+
+ƒ
+p*
+name
+
+
+"
+x_21ü
+const(
+first_165_weight_0
+
+p
+p*B
+val;
+
+p
+p*%
+@model_path/weights/weight.binÄ˜é*(
+name 
+
+"
+first_165_weight_0è
+const 
+first_165_bias_0
+
+
+p*<
+val5
+
+
+p*%
+@model_path/weights/weight.bin¿ˇë*&
+name
+
+"
+first_165_bias_0†
+linear
+bias
+
+first_165_bias_0 
+weight
+
+first_165_weight_0
+x
+
+x_21&
+	first_165
+
+
+ƒ
+p*
+name
+
+"
+	first_165g
+add
+y
+
+x_19
+x
+
+	first_165!
+x_23
+
+
+ƒ
+p*
+name
+
+
+"
+x_23´
+const.
+input_tensor_91_weight_0
+
+p
+p*B
+val;
+
+p
+p*%
+@model_path/weights/weight.bin¿Éí*.
+name&
+
+"
+input_tensor_91_weight_0õ
+const&
+input_tensor_91_bias_0
+
+
+p*<
+val5
+
+
+p*%
+@model_path/weights/weight.binÄåï*,
+name$
+
+"
+input_tensor_91_bias_0∏
+linear"
+bias
+
+input_tensor_91_bias_0&
+weight
+
+input_tensor_91_weight_0
+x
+
+x_23,
+input_tensor_91
+
+
+ƒ
+p*%
+name
+
+"
+input_tensor_91b
+const
+var_1431
+
+
+* 
+val
+
+
+	
+
+ *
+name
+
+"	
+op_1431c
+const
+var_1443
+
+
+*!
+val
+
+
+
+
+
+p*
+name
+
+"	
+op_1443ç
+	transpose
+perm
+
+
+var_1431
+x
+
+input_tensor_91,
+input_tensor_93
+
+
+p
+ƒ*"
+name
+
+"
+transpose_22à
+reshape
+shape
+
+
+var_1443
+x
+
+input_tensor_93+
+	first_169
+
+
+p
+
+*
+name
+
+"
+	first_169ï
+mul*
+y%
+#
+!initializers_onnx_initializer_124
+x
+
+	first_169,
+
+second_239
+
+
+p
+
+* 
+name
+
+"
+
+second_239Ç
+add
+y
+
+
+second_239
+x
+
+input_tensor_73+
+	input_115
+
+
+p
+
+*
+name
+
+"
+	input_115S
+const
+var_1449
+*
+val
+
+
+
+
+¨≈'7*
+name
+
+"	
+op_1449•
+
+batch_normH
+mean@
+>
+<node__native_batch_norm_legit_no_training_18__0_running_mean
+epsilon
+
+
+var_1449@
+beta8
+6
+4node__native_batch_norm_legit_no_training_18__0_biasC
+gamma:
+8
+6node__native_batch_norm_legit_no_training_18__0_weight
+x
+
+	input_115K
+variance?
+=
+;node__native_batch_norm_legit_no_training_18__0_running_var+
+	input_117
+
+
+p
+
+*
+name
+
+"
+	input_117m
+const
+first_171_pad_type_0
+*
+val
+
+	"
+valid**
+name"
+
+"
+first_171_pad_type_0x
+const#
+first_171_strides_0
+
+
+*
+val
+
+
+
+
+*)
+name!
+
+"
+first_171_strides_0r
+const
+first_171_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *%
+name
+
+"
+first_171_pad_0|
+const%
+first_171_dilations_0
+
+
+*
+val
+
+
+
+
+*+
+name#
+
+"
+first_171_dilations_0e
+const
+first_171_groups_0
+*
+val
+
+
+*(
+name 
+
+"
+first_171_groups_0ﬂ
+conv$
+pad_type
+
+first_171_pad_type_0
+pad
+
+first_171_pad_0
+bias
+
+node_conv2d_44_bias 
+groups
+
+first_171_groups_0&
+	dilations
+
+first_171_dilations_0
+x
+
+	input_117"
+strides
+
+first_171_strides_0#
+weight
+
+node_conv2d_44_weight,
+	first_171
+
+
+¿
+
+*
+name
+
+"
+	first_171e
+const
+input_119_mode_0
+*
+val
+
+	"
+EXACT*&
+name
+
+"
+input_119_mode_0á
+gelu
+mode
+
+input_119_mode_0
+x
+
+	first_171,
+	input_119
+
+
+¿
+
+*
+name
+
+"
+	input_119m
+const
+first_177_pad_type_0
+*
+val
+
+	"
+valid**
+name"
+
+"
+first_177_pad_type_0x
+const#
+first_177_strides_0
+
+
+*
+val
+
+
+
+
+*)
+name!
+
+"
+first_177_strides_0r
+const
+first_177_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *%
+name
+
+"
+first_177_pad_0|
+const%
+first_177_dilations_0
+
+
+*
+val
+
+
+
+
+*+
+name#
+
+"
+first_177_dilations_0e
+const
+first_177_groups_0
+*
+val
+
+
+*(
+name 
+
+"
+first_177_groups_0ª
+const6
+second_251_weight_0
+
+p
+¿
+
+*O
+valH
+
+p
+¿
+
+*%
+@model_path/weights/weight.binÄêï*)
+name!
+
+"
+second_251_weight_0ë
+const!
+second_251_bias_0
+
+
+p*<
+val5
+
+
+p*%
+@model_path/weights/weight.bin¿∞°*'
+name
+
+"
+second_251_bias_0‹
+conv$
+pad_type
+
+first_177_pad_type_0
+pad
+
+first_177_pad_0
+bias
+
+second_251_bias_0 
+groups
+
+first_177_groups_0&
+	dilations
+
+first_177_dilations_0
+x
+
+	input_119"
+strides
+
+first_177_strides_0!
+weight
+
+second_251_weight_0,
+
+second_251
+
+
+p
+
+* 
+name
+
+"
+
+second_251|
+add
+y
+
+
+second_251
+x
+
+	input_115+
+	input_121
+
+
+p
+
+*
+name
+
+"
+	input_121n
+const
+input_123_pad_type_0
+*
+val
+
+
+"
+custom**
+name"
+
+"
+input_123_pad_type_0r
+const
+input_123_pad_0
+
+
+*!
+val
+
+
+
+
+
+*%
+name
+
+"
+input_123_pad_0x
+const#
+input_123_strides_0
+
+
+*
+val
+
+
+
+
+*)
+name!
+
+"
+input_123_strides_0|
+const%
+input_123_dilations_0
+
+
+*
+val
+
+
+
+
+*+
+name#
+
+"
+input_123_dilations_0e
+const
+input_123_groups_0
+*
+val
+
+
+*(
+name 
+
+"
+input_123_groups_0›
+conv$
+pad_type
+
+input_123_pad_type_0
+pad
+
+input_123_pad_0
+bias
+
+node_Conv_530_bias 
+groups
+
+input_123_groups_0&
+	dilations
+
+input_123_dilations_0
+x
+
+	input_121"
+strides
+
+input_123_strides_0"
+weight
+
+node_Conv_530_weight,
+	input_123
+
+
+‹
+
+*
+name
+
+"
+	input_123n
+const
+input_125_pad_type_0
+*
+val
+
+
+"
+custom**
+name"
+
+"
+input_125_pad_type_0r
+const
+input_125_pad_0
+
+
+*!
+val
+
+
+
+
+
+*%
+name
+
+"
+input_125_pad_0f
+const
+input_125_groups_0
+*
+val
+
+
+‹*(
+name 
+
+"
+input_125_groups_0x
+const#
+input_125_strides_0
+
+
+*
+val
+
+
+
+
+*)
+name!
+
+"
+input_125_strides_0|
+const%
+input_125_dilations_0
+
+
+*
+val
+
+
+
+
+*+
+name#
+
+"
+input_125_dilations_0›
+conv$
+pad_type
+
+input_125_pad_type_0
+pad
+
+input_125_pad_0
+bias
+
+node_Conv_531_bias 
+groups
+
+input_125_groups_0&
+	dilations
+
+input_125_dilations_0
+x
+
+	input_123"
+strides
+
+input_125_strides_0"
+weight
+
+node_Conv_531_weight,
+	input_125
+
+
+‹
+
+*
+name
+
+"
+	input_125m
+const
+first_179_pad_type_0
+*
+val
+
+	"
+valid**
+name"
+
+"
+first_179_pad_type_0x
+const#
+first_179_strides_0
+
+
+*
+val
+
+
+
+
+*)
+name!
+
+"
+first_179_strides_0r
+const
+first_179_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *%
+name
+
+"
+first_179_pad_0|
+const%
+first_179_dilations_0
+
+
+*
+val
+
+
+
+
+*+
+name#
+
+"
+first_179_dilations_0e
+const
+first_179_groups_0
+*
+val
+
+
+*(
+name 
+
+"
+first_179_groups_0ﬂ
+conv$
+pad_type
+
+first_179_pad_type_0
+pad
+
+first_179_pad_0
+bias
+
+node_conv2d_48_bias 
+groups
+
+first_179_groups_0&
+	dilations
+
+first_179_dilations_0
+x
+
+	input_125"
+strides
+
+first_179_strides_0#
+weight
+
+node_conv2d_48_weight,
+	first_179
+
+
+
+
+*
+name
+
+"
+	first_179e
+const
+input_127_mode_0
+*
+val
+
+	"
+EXACT*&
+name
+
+"
+input_127_mode_0á
+gelu
+mode
+
+input_127_mode_0
+x
+
+	first_179,
+	input_127
+
+
+
+
+*
+name
+
+"
+	input_127m
+const
+first_185_pad_type_0
+*
+val
+
+	"
+valid**
+name"
+
+"
+first_185_pad_type_0x
+const#
+first_185_strides_0
+
+
+*
+val
+
+
+
+
+*)
+name!
+
+"
+first_185_strides_0r
+const
+first_185_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *%
+name
+
+"
+first_185_pad_0|
+const%
+first_185_dilations_0
+
+
+*
+val
+
+
+
+
+*+
+name#
+
+"
+first_185_dilations_0e
+const
+first_185_groups_0
+*
+val
+
+
+*(
+name 
+
+"
+first_185_groups_0Ω
+const7
+second_263_weight_0 
+
+‹
+
+
+*P
+valI 
+
+‹
+
+
+*%
+@model_path/weights/weight.bin¿¥°*)
+name!
+
+"
+second_263_weight_0ì
+const"
+second_263_bias_0
+
+‹*=
+val6
+
+‹*%
+@model_path/weights/weight.binÄ◊–*'
+name
+
+"
+second_263_bias_0›
+conv$
+pad_type
+
+first_185_pad_type_0
+pad
+
+first_185_pad_0
+bias
+
+second_263_bias_0 
+groups
+
+first_185_groups_0&
+	dilations
+
+first_185_dilations_0
+x
+
+	input_127"
+strides
+
+first_185_strides_0!
+weight
+
+second_263_weight_0-
+
+second_263
+
+
+‹
+
+* 
+name
+
+"
+
+second_263}
+add
+y
+
+
+second_263
+x
+
+	input_123,
+	input_129
+
+
+‹
+
+*
+name
+
+"
+	input_129n
+const
+input_131_pad_type_0
+*
+val
+
+
+"
+custom**
+name"
+
+"
+input_131_pad_type_0r
+const
+input_131_pad_0
+
+
+*!
+val
+
+
+
+
+
+*%
+name
+
+"
+input_131_pad_0f
+const
+input_131_groups_0
+*
+val
+
+
+‹*(
+name 
+
+"
+input_131_groups_0x
+const#
+input_131_strides_0
+
+
+*
+val
+
+
+
+
+*)
+name!
+
+"
+input_131_strides_0|
+const%
+input_131_dilations_0
+
+
+*
+val
+
+
+
+
+*+
+name#
+
+"
+input_131_dilations_0›
+conv$
+pad_type
+
+input_131_pad_type_0
+pad
+
+input_131_pad_0
+bias
+
+node_Conv_532_bias 
+groups
+
+input_131_groups_0&
+	dilations
+
+input_131_dilations_0
+x
+
+	input_129"
+strides
+
+input_131_strides_0"
+weight
+
+node_Conv_532_weight,
+	input_131
+
+
+‹
+
+*
+name
+
+"
+	input_131m
+const
+first_187_pad_type_0
+*
+val
+
+	"
+valid**
+name"
+
+"
+first_187_pad_type_0x
+const#
+first_187_strides_0
+
+
+*
+val
+
+
+
+
+*)
+name!
+
+"
+first_187_strides_0r
+const
+first_187_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *%
+name
+
+"
+first_187_pad_0|
+const%
+first_187_dilations_0
+
+
+*
+val
+
+
+
+
+*+
+name#
+
+"
+first_187_dilations_0e
+const
+first_187_groups_0
+*
+val
+
+
+*(
+name 
+
+"
+first_187_groups_0ﬂ
+conv$
+pad_type
+
+first_187_pad_type_0
+pad
+
+first_187_pad_0
+bias
+
+node_conv2d_51_bias 
+groups
+
+first_187_groups_0&
+	dilations
+
+first_187_dilations_0
+x
+
+	input_131"
+strides
+
+first_187_strides_0#
+weight
+
+node_conv2d_51_weight,
+	first_187
+
+
+
+
+*
+name
+
+"
+	first_187e
+const
+input_133_mode_0
+*
+val
+
+	"
+EXACT*&
+name
+
+"
+input_133_mode_0á
+gelu
+mode
+
+input_133_mode_0
+x
+
+	first_187,
+	input_133
+
+
+
+
+*
+name
+
+"
+	input_133m
+const
+first_193_pad_type_0
+*
+val
+
+	"
+valid**
+name"
+
+"
+first_193_pad_type_0x
+const#
+first_193_strides_0
+
+
+*
+val
+
+
+
+
+*)
+name!
+
+"
+first_193_strides_0r
+const
+first_193_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *%
+name
+
+"
+first_193_pad_0|
+const%
+first_193_dilations_0
+
+
+*
+val
+
+
+
+
+*+
+name#
+
+"
+first_193_dilations_0e
+const
+first_193_groups_0
+*
+val
+
+
+*(
+name 
+
+"
+first_193_groups_0Ω
+const7
+second_275_weight_0 
+
+‹
+
+
+*P
+valI 
+
+‹
+
+
+*%
+@model_path/weights/weight.bin¿ﬁ–*)
+name!
+
+"
+second_275_weight_0ì
+const"
+second_275_bias_0
+
+‹*=
+val6
+
+‹*%
+@model_path/weights/weight.binÄÅÄ*'
+name
+
+"
+second_275_bias_0›
+conv$
+pad_type
+
+first_193_pad_type_0
+pad
+
+first_193_pad_0
+bias
+
+second_275_bias_0 
+groups
+
+first_193_groups_0&
+	dilations
+
+first_193_dilations_0
+x
+
+	input_133"
+strides
+
+first_193_strides_0!
+weight
+
+second_275_weight_0-
+
+second_275
+
+
+‹
+
+* 
+name
+
+"
+
+second_275}
+add
+y
+
+
+second_275
+x
+
+	input_129,
+	input_135
+
+
+‹
+
+*
+name
+
+"
+	input_135n
+const
+input_137_pad_type_0
+*
+val
+
+
+"
+custom**
+name"
+
+"
+input_137_pad_type_0r
+const
+input_137_pad_0
+
+
+*!
+val
+
+
+
+
+
+*%
+name
+
+"
+input_137_pad_0f
+const
+input_137_groups_0
+*
+val
+
+
+‹*(
+name 
+
+"
+input_137_groups_0x
+const#
+input_137_strides_0
+
+
+*
+val
+
+
+
+
+*)
+name!
+
+"
+input_137_strides_0|
+const%
+input_137_dilations_0
+
+
+*
+val
+
+
+
+
+*+
+name#
+
+"
+input_137_dilations_0›
+conv$
+pad_type
+
+input_137_pad_type_0
+pad
+
+input_137_pad_0
+bias
+
+node_Conv_533_bias 
+groups
+
+input_137_groups_0&
+	dilations
+
+input_137_dilations_0
+x
+
+	input_135"
+strides
+
+input_137_strides_0"
+weight
+
+node_Conv_533_weight,
+	input_137
+
+
+‹
+
+*
+name
+
+"
+	input_137m
+const
+first_195_pad_type_0
+*
+val
+
+	"
+valid**
+name"
+
+"
+first_195_pad_type_0x
+const#
+first_195_strides_0
+
+
+*
+val
+
+
+
+
+*)
+name!
+
+"
+first_195_strides_0r
+const
+first_195_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *%
+name
+
+"
+first_195_pad_0|
+const%
+first_195_dilations_0
+
+
+*
+val
+
+
+
+
+*+
+name#
+
+"
+first_195_dilations_0e
+const
+first_195_groups_0
+*
+val
+
+
+*(
+name 
+
+"
+first_195_groups_0ﬂ
+conv$
+pad_type
+
+first_195_pad_type_0
+pad
+
+first_195_pad_0
+bias
+
+node_conv2d_54_bias 
+groups
+
+first_195_groups_0&
+	dilations
+
+first_195_dilations_0
+x
+
+	input_137"
+strides
+
+first_195_strides_0#
+weight
+
+node_conv2d_54_weight,
+	first_195
+
+
+
+
+*
+name
+
+"
+	first_195e
+const
+input_139_mode_0
+*
+val
+
+	"
+EXACT*&
+name
+
+"
+input_139_mode_0á
+gelu
+mode
+
+input_139_mode_0
+x
+
+	first_195,
+	input_139
+
+
+
+
+*
+name
+
+"
+	input_139m
+const
+first_201_pad_type_0
+*
+val
+
+	"
+valid**
+name"
+
+"
+first_201_pad_type_0x
+const#
+first_201_strides_0
+
+
+*
+val
+
+
+
+
+*)
+name!
+
+"
+first_201_strides_0r
+const
+first_201_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *%
+name
+
+"
+first_201_pad_0|
+const%
+first_201_dilations_0
+
+
+*
+val
+
+
+
+
+*+
+name#
+
+"
+first_201_dilations_0e
+const
+first_201_groups_0
+*
+val
+
+
+*(
+name 
+
+"
+first_201_groups_0Ω
+const7
+second_287_weight_0 
+
+‹
+
+
+*P
+valI 
+
+‹
+
+
+*%
+@model_path/weights/weight.bin¿àÄ*)
+name!
+
+"
+second_287_weight_0ì
+const"
+second_287_bias_0
+
+‹*=
+val6
+
+‹*%
+@model_path/weights/weight.binÄ´Ø*'
+name
+
+"
+second_287_bias_0›
+conv$
+pad_type
+
+first_201_pad_type_0
+pad
+
+first_201_pad_0
+bias
+
+second_287_bias_0 
+groups
+
+first_201_groups_0&
+	dilations
+
+first_201_dilations_0
+x
+
+	input_139"
+strides
+
+first_201_strides_0!
+weight
+
+second_287_weight_0-
+
+second_287
+
+
+‹
+
+* 
+name
+
+"
+
+second_287}
+add
+y
+
+
+second_287
+x
+
+	input_135,
+	input_141
+
+
+‹
+
+*
+name
+
+"
+	input_141n
+const
+input_143_pad_type_0
+*
+val
+
+
+"
+custom**
+name"
+
+"
+input_143_pad_type_0r
+const
+input_143_pad_0
+
+
+*!
+val
+
+
+
+
+
+*%
+name
+
+"
+input_143_pad_0f
+const
+input_143_groups_0
+*
+val
+
+
+‹*(
+name 
+
+"
+input_143_groups_0x
+const#
+input_143_strides_0
+
+
+*
+val
+
+
+
+
+*)
+name!
+
+"
+input_143_strides_0|
+const%
+input_143_dilations_0
+
+
+*
+val
+
+
+
+
+*+
+name#
+
+"
+input_143_dilations_0›
+conv$
+pad_type
+
+input_143_pad_type_0
+pad
+
+input_143_pad_0
+bias
+
+node_Conv_534_bias 
+groups
+
+input_143_groups_0&
+	dilations
+
+input_143_dilations_0
+x
+
+	input_141"
+strides
+
+input_143_strides_0"
+weight
+
+node_Conv_534_weight,
+	input_143
+
+
+‹
+
+*
+name
+
+"
+	input_143m
+const
+first_203_pad_type_0
+*
+val
+
+	"
+valid**
+name"
+
+"
+first_203_pad_type_0x
+const#
+first_203_strides_0
+
+
+*
+val
+
+
+
+
+*)
+name!
+
+"
+first_203_strides_0r
+const
+first_203_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *%
+name
+
+"
+first_203_pad_0|
+const%
+first_203_dilations_0
+
+
+*
+val
+
+
+
+
+*+
+name#
+
+"
+first_203_dilations_0e
+const
+first_203_groups_0
+*
+val
+
+
+*(
+name 
+
+"
+first_203_groups_0ﬂ
+conv$
+pad_type
+
+first_203_pad_type_0
+pad
+
+first_203_pad_0
+bias
+
+node_conv2d_57_bias 
+groups
+
+first_203_groups_0&
+	dilations
+
+first_203_dilations_0
+x
+
+	input_143"
+strides
+
+first_203_strides_0#
+weight
+
+node_conv2d_57_weight,
+	first_203
+
+
+‹
+
+*
+name
+
+"
+	first_203e
+const
+input_145_mode_0
+*
+val
+
+	"
+EXACT*&
+name
+
+"
+input_145_mode_0á
+gelu
+mode
+
+input_145_mode_0
+x
+
+	first_203,
+	input_145
+
+
+‹
+
+*
+name
+
+"
+	input_145m
+const
+first_209_pad_type_0
+*
+val
+
+	"
+valid**
+name"
+
+"
+first_209_pad_type_0x
+const#
+first_209_strides_0
+
+
+*
+val
+
+
+
+
+*)
+name!
+
+"
+first_209_strides_0r
+const
+first_209_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *%
+name
+
+"
+first_209_pad_0|
+const%
+first_209_dilations_0
+
+
+*
+val
+
+
+
+
+*+
+name#
+
+"
+first_209_dilations_0e
+const
+first_209_groups_0
+*
+val
+
+
+*(
+name 
+
+"
+first_209_groups_0Ω
+const7
+second_299_weight_0 
+
+‹
+‹
+
+*P
+valI 
+
+‹
+‹
+
+*%
+@model_path/weights/weight.bin¿≤Ø*)
+name!
+
+"
+second_299_weight_0ì
+const"
+second_299_bias_0
+
+‹*=
+val6
+
+‹*%
+@model_path/weights/weight.bin¿õª*'
+name
+
+"
+second_299_bias_0›
+conv$
+pad_type
+
+first_209_pad_type_0
+pad
+
+first_209_pad_0
+bias
+
+second_299_bias_0 
+groups
+
+first_209_groups_0&
+	dilations
+
+first_209_dilations_0
+x
+
+	input_145"
+strides
+
+first_209_strides_0!
+weight
+
+second_299_weight_0-
+
+second_299
+
+
+‹
+
+* 
+name
+
+"
+
+second_299ã
+add
+y
+
+
+second_299
+x
+
+	input_1413
+input_tensor_105
+
+
+‹
+
+*&
+name
+
+"
+input_tensor_105c
+const
+var_1680
+
+
+*!
+val
+
+
+
+
+
+‹1*
+name
+
+"	
+op_1680í
+reshape
+shape
+
+
+var_1680
+x
+
+input_tensor_105-
+input_tensor_107
+
+
+‹
+1*&
+name
+
+"
+input_tensor_107b
+const
+var_1685
+
+
+* 
+val
+
+
+	
+
+ *
+name
+
+"	
+op_1685£
+const*
+input_147_weight_0
+
+‹
+‹*D
+val=
+
+‹
+‹*%
+@model_path/weights/weight.binÄ£ª*(
+name 
+
+"
+input_147_weight_0ë
+const!
+input_147_bias_0
+
+‹*=
+val6
+
+‹*%
+@model_path/weights/weight.binÄå«*&
+name
+
+"
+input_147_bias_0É
+	transpose
+perm
+
+
+var_1685
+x
+
+input_tensor_107!
+x_25
+
+
+1
+‹*"
+name
+
+"
+transpose_21†
+linear
+bias
+
+input_147_bias_0 
+weight
+
+input_147_weight_0
+x
+
+x_25&
+	input_147
+
+
+1
+‹*
+name
+
+"
+	input_147P
+const
+var_1691
+*
+val
+
+
+*
+name
+
+"	
+op_1691i
+const
+var_1694
+
+
+*'
+val 
+
+
+
+
+
+ˇˇˇˇˇˇˇˇˇ*
+name
+
+"	
+op_1694´
+reduce_l2_norm
+axes
+
+
+var_1694
+	keep_dims
+
+
+var_1691
+x
+
+	input_147,
+input_tensor_109
+
+
+1
+*&
+name
+
+"
+input_tensor_109S
+const
+var_1697
+*
+val
+
+
+
+
+Ãºå+*
+name
+
+"	
+op_1697T
+const
+const_10
+*
+val
+
+
+
+
+ˇˇ*
+name
+
+"
+
+const_10ê
+clip
+alpha
+
+
+var_1697
+beta
+
+
+const_10
+x
+
+input_tensor_109"
+clip_9
+
+
+1
+*
+name
+
+
+"
+clip_9ï
+const#
+fill_9
+
+
+1
+‹*I
+valB
+
+
+1
+‹*%
+@model_path/weights/weight.bin¿ì«*
+name
+
+
+"
+fill_9r
+mul
+y
+
+
+fill_9
+x
+
+
+clip_9'
+
+second_303
+
+
+1
+‹* 
+name
+
+"
+
+second_303r
+real_div
+y
+
+
+second_303
+x
+
+	input_147!
+x_27
+
+
+1
+‹*
+name
+
+
+"
+x_27£
+const*
+input_149_weight_0
+
+‹
+‹*D
+val=
+
+‹
+‹*%
+@model_path/weights/weight.binÄÂ…*(
+name 
+
+"
+input_149_weight_0ë
+const!
+input_149_bias_0
+
+‹*=
+val6
+
+‹*%
+@model_path/weights/weight.binÄŒ’*&
+name
+
+"
+input_149_bias_0†
+linear
+bias
+
+input_149_bias_0 
+weight
+
+input_149_weight_0
+x
+
+x_25&
+	input_149
+
+
+1
+‹*
+name
+
+"
+	input_149P
+const
+var_1722
+*
+val
+
+
+*
+name
+
+"	
+op_1722i
+const
+var_1725
+
+
+*'
+val 
+
+
+
+
+
+ˇˇˇˇˇˇˇˇˇ*
+name
+
+"	
+op_1725´
+reduce_l2_norm
+axes
+
+
+var_1725
+	keep_dims
+
+
+var_1722
+x
+
+	input_149,
+input_tensor_113
+
+
+1
+*&
+name
+
+"
+input_tensor_113S
+const
+var_1728
+*
+val
+
+
+
+
+Ãºå+*
+name
+
+"	
+op_1728T
+const
+const_11
+*
+val
+
+
+
+
+ˇˇ*
+name
+
+"
+
+const_11í
+clip
+alpha
+
+
+var_1728
+beta
+
+
+const_11
+x
+
+input_tensor_113#
+clip_10
+
+
+1
+*
+name
+
+"	
+clip_10s
+mul
+y
+
+
+fill_9
+x
+	
+clip_10'
+
+second_307
+
+
+1
+‹* 
+name
+
+"
+
+second_307~
+real_div
+y
+
+
+second_307
+x
+
+	input_149'
+
+second_313
+
+
+1
+‹* 
+name
+
+"
+
+second_313ï
+const#
+transpose_17
+
+
+‹*C
+val<
+
+
+‹*%
+@model_path/weights/weight.bin¿’’*"
+name
+
+"
+transpose_17t
+const 
+first_215_bias_0
+
+
+*!
+val
+
+
+
+
+
+
+    *&
+name
+
+"
+first_215_bias_0ô
+linear
+bias
+
+first_215_bias_0
+weight
+
+transpose_17
+x
+
+x_27%
+	first_215
+
+
+1
+*
+name
+
+"
+	first_215ç
+mul*
+y%
+#
+!initializers_onnx_initializer_155
+x
+
+	first_215%
+	input_151
+
+
+1
+*
+name
+
+"
+	input_151P
+const
+var_1749
+*
+val
+
+
+*
+name
+
+"	
+op_1749`
+const
+var_1752
+
+
+*
+val
+
+
+
+
+*
+name
+
+"	
+op_1752´
+reduce_l2_norm
+axes
+
+
+var_1752
+	keep_dims
+
+
+var_1749
+x
+
+	input_151,
+input_tensor_117
+
+
+
+*&
+name
+
+"
+input_tensor_117S
+const
+var_1755
+*
+val
+
+
+
+
+Ãºå+*
+name
+
+"	
+op_1755T
+const
+const_12
+*
+val
+
+
+
+
+ˇˇ*
+name
+
+"
+
+const_12í
+clip
+alpha
+
+
+var_1755
+beta
+
+
+const_12
+x
+
+input_tensor_117#
+clip_11
+
+
+
+*
+name
+
+"	
+clip_11ï
+const#
+fill_11
+
+
+1
+*H
+valA
+
+
+1
+*%
+@model_path/weights/weight.binÄ›’*
+name
+
+"	
+fill_11s
+mul
+y
+	
+fill_11
+x
+	
+clip_11&
+
+second_311
+
+
+1
+* 
+name
+
+"
+
+second_311{
+real_div
+y
+
+
+second_311
+x
+
+	input_151%
+	first_217
+
+
+1
+*
+name
+
+"
+	first_217
+mul
+y
+
+x_27
+x
+
+	first_217-
+input_tensor_121
+
+
+1
+‹*&
+name
+
+"
+input_tensor_121q
+const 
+first_219_axes_0
+
+
+*
+val
+
+
+
+
+*&
+name
+
+"
+first_219_axes_0k
+const
+first_219_keep_dims_0
+*
+val
+
+
+*+
+name#
+
+"
+first_219_keep_dims_0∂
+
+reduce_sum
+axes
+
+first_219_axes_0&
+	keep_dims
+
+first_219_keep_dims_0
+x
+
+input_tensor_121&
+	first_219
+
+
+
+‹*
+name
+
+"
+	first_219m
+mul
+y
+
+
+second_313
+x
+
+	first_219!
+x_29
+
+
+1
+‹*
+name
+
+
+"
+x_29£
+const*
+first_223_weight_0
+
+‹
+‹*D
+val=
+
+‹
+‹*%
+@model_path/weights/weight.bin¿ﬂ’*(
+name 
+
+"
+first_223_weight_0ë
+const!
+first_223_bias_0
+
+‹*=
+val6
+
+‹*%
+@model_path/weights/weight.bin¿»·*&
+name
+
+"
+first_223_bias_0†
+linear
+bias
+
+first_223_bias_0 
+weight
+
+first_223_weight_0
+x
+
+x_29&
+	first_223
+
+
+1
+‹*
+name
+
+"
+	first_223a
+add
+y
+
+x_27
+x
+
+	first_223
+x
+
+
+1
+‹*
+name
+
+"
+x±
+const1
+input_tensor_123_weight_0
+
+‹
+‹*D
+val=
+
+‹
+‹*%
+@model_path/weights/weight.binÄ–·*/
+name'
+
+"
+input_tensor_123_weight_0ü
+const(
+input_tensor_123_bias_0
+
+‹*=
+val6
+
+‹*%
+@model_path/weights/weight.binÄπÌ*-
+name%
+
+"
+input_tensor_123_bias_0π
+linear#
+bias
+
+input_tensor_123_bias_0'
+weight
+
+input_tensor_123_weight_0
+
+x
+
+x-
+input_tensor_123
+
+
+1
+‹*&
+name
+
+"
+input_tensor_123b
+const
+var_1794
+
+
+* 
+val
+
+
+	
+
+ *
+name
+
+"	
+op_1794d
+const
+var_1806
+
+
+*"
+val
+
+
+
+	
+‹*
+name
+
+"	
+op_1806è
+	transpose
+perm
+
+
+var_1794
+x
+
+input_tensor_123-
+input_tensor_125
+
+
+‹
+1*"
+name
+
+"
+transpose_20ä
+reshape
+shape
+
+
+var_1806
+x
+
+input_tensor_125,
+	first_227
+
+
+‹
+
+*
+name
+
+"
+	first_227ñ
+mul*
+y%
+#
+!initializers_onnx_initializer_166
+x
+
+	first_227-
+
+second_321
+
+
+‹
+
+* 
+name
+
+"
+
+second_321Ñ
+add
+y
+
+
+second_321
+x
+
+input_tensor_105,
+	input_153
+
+
+‹
+
+*
+name
+
+"
+	input_153S
+const
+var_1812
+*
+val
+
+
+
+
+¨≈'7*
+name
+
+"	
+op_1812¶
+
+batch_normH
+mean@
+>
+<node__native_batch_norm_legit_no_training_24__0_running_mean
+epsilon
+
+
+var_1812@
+beta8
+6
+4node__native_batch_norm_legit_no_training_24__0_biasC
+gamma:
+8
+6node__native_batch_norm_legit_no_training_24__0_weight
+x
+
+	input_153K
+variance?
+=
+;node__native_batch_norm_legit_no_training_24__0_running_var,
+	input_155
+
+
+‹
+
+*
+name
+
+"
+	input_155m
+const
+first_229_pad_type_0
+*
+val
+
+	"
+valid**
+name"
+
+"
+first_229_pad_type_0x
+const#
+first_229_strides_0
+
+
+*
+val
+
+
+
+
+*)
+name!
+
+"
+first_229_strides_0r
+const
+first_229_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *%
+name
+
+"
+first_229_pad_0|
+const%
+first_229_dilations_0
+
+
+*
+val
+
+
+
+
+*+
+name#
+
+"
+first_229_dilations_0e
+const
+first_229_groups_0
+*
+val
+
+
+*(
+name 
+
+"
+first_229_groups_0ﬂ
+conv$
+pad_type
+
+first_229_pad_type_0
+pad
+
+first_229_pad_0
+bias
+
+node_conv2d_59_bias 
+groups
+
+first_229_groups_0&
+	dilations
+
+first_229_dilations_0
+x
+
+	input_155"
+strides
+
+first_229_strides_0#
+weight
+
+node_conv2d_59_weight,
+	first_229
+
+
+
+
+*
+name
+
+"
+	first_229e
+const
+input_157_mode_0
+*
+val
+
+	"
+EXACT*&
+name
+
+"
+input_157_mode_0á
+gelu
+mode
+
+input_157_mode_0
+x
+
+	first_229,
+	input_157
+
+
+
+
+*
+name
+
+"
+	input_157m
+const
+first_235_pad_type_0
+*
+val
+
+	"
+valid**
+name"
+
+"
+first_235_pad_type_0x
+const#
+first_235_strides_0
+
+
+*
+val
+
+
+
+
+*)
+name!
+
+"
+first_235_strides_0r
+const
+first_235_pad_0
+
+
+*!
+val
+
+
+
+
+
+    *%
+name
+
+"
+first_235_pad_0|
+const%
+first_235_dilations_0
+
+
+*
+val
+
+
+
+
+*+
+name#
+
+"
+first_235_dilations_0e
+const
+first_235_groups_0
+*
+val
+
+
+*(
+name 
+
+"
+first_235_groups_0Ω
+const7
+second_333_weight_0 
+
+‹
+
+
+*P
+valI 
+
+‹
+
+
+*%
+@model_path/weights/weight.bin¿¿Ì*)
+name!
+
+"
+second_333_weight_0ì
+const"
+second_333_bias_0
+
+‹*=
+val6
+
+‹*%
+@model_path/weights/weight.binÄ„ú*'
+name
+
+"
+second_333_bias_0›
+conv$
+pad_type
+
+first_235_pad_type_0
+pad
+
+first_235_pad_0
+bias
+
+second_333_bias_0 
+groups
+
+first_235_groups_0&
+	dilations
+
+first_235_dilations_0
+x
+
+	input_157"
+strides
+
+first_235_strides_0!
+weight
+
+second_333_weight_0-
+
+second_333
+
+
+‹
+
+* 
+name
+
+"
+
+second_333}
+add
+y
+
+
+second_333
+x
+
+	input_153,
+	input_159
+
+
+‹
+
+*
+name
+
+"
+	input_159S
+const
+var_1852
+*
+val
+
+
+
+
+¨≈'7*
+name
+
+"	
+op_1852¨
+
+batch_normH
+mean@
+>
+<node__native_batch_norm_legit_no_training_25__0_running_mean
+epsilon
+
+
+var_1852@
+beta8
+6
+4node__native_batch_norm_legit_no_training_25__0_biasC
+gamma:
+8
+6node__native_batch_norm_legit_no_training_25__0_weight
+x
+
+	input_159K
+variance?
+=
+;node__native_batch_norm_legit_no_training_25__0_running_var/
+input_tensor
+
+
+‹
+
+*"
+name
+
+"
+input_tensorr
+const 
+input_161_axes_0
+
+
+*
+val
+
+
+
+
+*&
+name
+
+"
+input_161_axes_0k
+const
+input_161_keep_dims_0
+*
+val
+
+
+ *+
+name#
+
+"
+input_161_keep_dims_0≠
+reduce_mean
+axes
+
+input_161_axes_0&
+	keep_dims
+
+input_161_keep_dims_0
+x
+
+input_tensor 
+	input_161
+
+
+‹*
+name
+
+"
+	input_161£
+linear
+bias
+
+node_linear_16_bias#
+weight
+
+node_linear_16_weight
+x
+
+	input_161
+	first_237
+
+
+*
+name
+
+"
+
+linear_0§
+linear
+bias
+
+node_linear_17_bias#
+weight
+
+node_linear_17_weight
+x
+
+	input_161 
+
+second_335
+
+
+*
+name
+
+"
+
+linear_1h
+add
+y
+
+
+second_335
+x
+
+	first_237
+first
+
+
+*
+name
+
+	"
+firstj
+const
+_inversed_input_y_0
+*
+val
+
+
+
+
+   ?*)
+name!
+
+"
+_inversed_input_y_0Å
+mul
+y
+
+_inversed_input_y_0
+x	
+
+first%
+_inversed_input
+
+
+*%
+name
+
+"
+_inversed_inputY
+const
+var_1876
+*
+val
+
+
+
+ˇˇˇˇˇˇˇˇˇ*
+name
+
+"	
+op_1876v
+softmax
+axis
+
+
+var_1876
+x
+
+_inversed_input
+scores
+
+
+*
+name
+
+"	
+op_1877"Ê
+	buildInfoÿ"
+
+
+≈"¬
+6
+!
+
+"
+coremltools-version
+	
+"
+9.0
+A
+)
+!
+"
+coremltools-component-torch
+
+
+"
+2.15.0
+E
+(
+ 
+"
+coremltools-source-dialect
+
+"
+TorchScript
