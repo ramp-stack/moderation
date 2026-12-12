@@ -1,0 +1,10 @@
+{
+  "binary": "orange-moderation",
+  "service_name": "orange-moderation",
+  "env_prefix": "ORANGE",
+  "region": "us-east-2",
+  "sender": "ella@orange.me",
+  "sender_domain": "orange.me",
+  "buildspec_path": "moderation-service/deploy/buildspec.yml",
+  "runtime_base_image": "173652135802.dkr.ecr.us-east-2.amazonaws.com/orange-moderation-repository-3ypxr7posti7@sha256:45fd23c077f739c2b1e90921e99978ffa27ac0768369a77d1debe360c4163e7a"
+}

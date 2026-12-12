@@ -1,6 +1,6 @@
 # Moderation service deployment
 
-This tooling builds and hosts an application wrapper around the `moderation` crate.
+This tooling builds and hosts the shared `moderation` executable with exported app settings.
 It creates one outbound-only SSM-managed EC2 host, retained encrypted state,
 private build artifacts, and scoped SES permissions. Nothing here is deployed
 by running the packaging or SSM-parameter generators.
@@ -10,17 +10,17 @@ recipient, and live deployment records. This directory owns reusable tooling.
 
 ## Application configuration
 
-Keep the app beside the `moderation` checkout. Its service wrapper belongs in
-`moderation-service/`, with a dependency on `../../moderation` and a protocol
-adapter at `src/moderation_contracts.rs`. The wrapper supplies `ServiceConfig`.
+Export the app's `App::moderation()` configuration
+with `ModerationConfig::export(path)`. The shared executable reads this JSON; there is no
+app-specific Rust service crate or protocol adapter. Keep infrastructure settings and deployment
+records here, outside the app crate; Orange's are in [orange](orange/README.md).
 A deployment JSON file supplies:
 
-- `app_root`: path from that JSON's directory to the app checkout.
 - `binary`: the Cargo binary name.
 - `service_name`: stable container/systemd/resource name, e.g. `example-moderation`.
-- `env_prefix`: the wrapper's environment prefix, e.g. `EXAMPLE`.
+- `env_prefix`: the service's environment prefix, e.g. `EXAMPLE`.
 - `region`: region containing the verified SES identity.
-- `sender`, `recipient`, `sender_domain`: the verified sender and moderation inbox.
+- `sender`, `sender_domain`: the verified service sender; the recipient comes from the app export.
 - `buildspec_path`: the CodeBuild bootstrap path inside the source archive.
 - `runtime_base_image`: optional app-owned immutable image URI for runtime-only updates.
 
@@ -54,12 +54,13 @@ From the workspace containing both checkouts:
 
 ```sh
 python3 moderation/deploy/package-source.py \
-  --config APP/moderation-service/deploy/config.json /tmp/moderation-source.zip
+  --config moderation/deploy/APP/config.json \
+  --app-config /tmp/app-moderation.json /tmp/moderation-source.zip
 ```
 
-This writes only allowlisted source, lockfile, model, and license inputs. It
-normalizes the app wrapper to `application/`, with `moderation/` beside it, and
-places the buildspec at the configured bootstrap path. The destination must be
+This writes only the shared crate's allowlisted source, lockfile, model, license inputs
+and exported public app settings. It places the buildspec at the configured bootstrap path.
+The destination must be
 new and outside the source workspace. Inspect the archive and printed SHA256.
 Upload it to the stack's private source bucket at `source/SERVICE_NAME.zip`, then
 start the stack's CodeBuild project. Use the emitted immutable image digest for
@@ -75,7 +76,7 @@ sets the app's default state-directory environment variable.
 
 ```sh
 python3 moderation/deploy/ssm-install.py \
-  --config APP/moderation-service/deploy/config.json \
+  --config moderation/deploy/APP/config.json \
   --volume vol-REPLACE \
   --image ACCOUNT.dkr.ecr.REGION.amazonaws.com/REPOSITORY@sha256:DIGEST \
   --log-group RUNTIME_LOG_GROUP --output /tmp/install-parameters.json

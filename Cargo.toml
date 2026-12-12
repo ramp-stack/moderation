@@ -7,6 +7,11 @@ publish = false
 
 [workspace]
 
+[[bin]]
+name = "moderation"
+path = "src/main.rs"
+required-features = ["server"]
+
 [features]
 default = []
 media-models = ["dep:include_dir", "dep:sha2"]

@@ -1,26 +1,14 @@
 use air::{Contract, Id, Metadata, Name, Secret};
 use serde::{Deserialize, Serialize};
-use std::{collections::BTreeMap, marker::PhantomData};
-
-/// App-owned protocol identifiers keep moderation decisions and reports isolated.
-/// Keep these identifiers stable once an app has published a moderation service.
-pub trait ModerationScope: Clone + std::fmt::Debug + std::hash::Hash + Send + Sync + 'static {
-    fn bans_id() -> Id;
-    fn reports_id() -> Id;
-    fn discovery_token() -> Id;
-    fn unauthorized_ban_message() -> String {"Only the moderator can change bans.".into()}
-}
+use std::collections::BTreeMap;
 
 /// Moderation decisions are separate from existing message/profile storage.
 #[derive(Clone, Debug, Hash, Serialize, Deserialize)]
-#[serde(bound = "")]
-pub struct BanRegistry<S: ModerationScope> {
+pub struct BanRegistry {
+    pub moderation: Id,
     pub authority: Name,
     pub bans: BTreeMap<Name, Ban>,
     pub revision: u64,
-    // Scope changes the contract identity, never the persisted payload.
-    #[serde(skip)]
-    scope: PhantomData<S>,
 }
 
 #[derive(Clone, Debug, Hash, Serialize, Deserialize)]
@@ -41,17 +29,17 @@ pub enum BanDecision {
     Unban { subject: Name },
 }
 
-impl<S: ModerationScope> Contract for BanRegistry<S> {
-    type Init = ();
+impl Contract for BanRegistry {
+    type Init = Id;
     type Message = BanAction;
     type Result = Result<(), String>;
 
-    fn id() -> Id {S::bans_id()}
-    fn init(_: (), metadata: Metadata) -> Self {
-        Self {authority: metadata.signer, bans: BTreeMap::new(), revision: 0, scope: PhantomData}
+    fn id() -> Id {Id::hash("CHK.Moderation.Bans.v1")}
+    fn init(moderation: Id, metadata: Metadata) -> Self {
+        BanRegistry {moderation, authority: metadata.signer, bans: BTreeMap::new(), revision: 0}
     }
     fn apply(&mut self, action: BanAction, metadata: Metadata) -> Self::Result {
-        if metadata.signer != self.authority {return Err(S::unauthorized_ban_message());}
+        if metadata.signer != self.authority {return Err("Only the moderator can change bans.".into());}
         if action.revision <= self.revision {return Err("This moderation decision is older than the current revision.".into());}
         match action.decision {
             BanDecision::Ban {subject, reason} => {
@@ -68,13 +56,11 @@ impl<S: ModerationScope> Contract for BanRegistry<S> {
     }
 }
 
-impl<S: ModerationScope> BanRegistry<S> {
-    pub fn mailbox_token() -> Id {S::discovery_token()}
-
+impl BanRegistry {
     /// Public discovery access; this key never signs moderation decisions.
-    pub fn mailbox() -> Secret {
+    pub fn mailbox(moderation: Id) -> Secret {
         let key = air::names::secp256k1::SecretKey::from_array(
-            *Id::hash(&("CHK.Invitation.Mailbox.v1", Self::mailbox_token())),
+            *Id::hash(&("CHK.Moderation.Discovery.v1", moderation)),
         ).expect("A derived public mailbox key is valid");
         serde_json::from_value(serde_json::json!({
             "name": key.public_key().to_string(), "temporary": key, "path": [],
@@ -119,6 +105,7 @@ impl std::fmt::Debug for ReportedMedia {
 
 #[derive(Clone, Debug, Hash, Serialize, Deserialize)]
 pub struct ReportSubmission {
+    pub moderation: Id,
     pub nonce: Id,
     pub moderator: Name,
     pub subject: Name,
@@ -171,27 +158,24 @@ impl ReportSubmission {
 }
 
 #[derive(Clone, Debug, Hash, Serialize, Deserialize)]
-#[serde(bound = "")]
-pub struct UserReport<S: ModerationScope> {
+pub struct UserReport {
     pub reporter: Name,
     pub submitted: u64,
     pub submission: ReportSubmission,
     pub received: bool,
-    #[serde(skip)]
-    scope: PhantomData<S>,
 }
 
 #[derive(Clone, Debug, Hash, Serialize, Deserialize)]
 pub enum ReportAction {Received}
 
-impl<S: ModerationScope> Contract for UserReport<S> {
+impl Contract for UserReport {
     type Init = ReportSubmission;
     type Message = ReportAction;
     type Result = Result<(), String>;
 
-    fn id() -> Id {S::reports_id()}
+    fn id() -> Id {Id::hash("CHK.Moderation.Reports.v1")}
     fn init(submission: ReportSubmission, metadata: Metadata) -> Self {
-        Self {reporter: metadata.signer, submitted: metadata.timestamp, submission, received: false, scope: PhantomData}
+        UserReport {reporter: metadata.signer, submitted: metadata.timestamp, submission, received: false}
     }
     fn apply(&mut self, _: ReportAction, metadata: Metadata) -> Self::Result {
         if metadata.signer != self.submission.moderator {
@@ -202,10 +186,10 @@ impl<S: ModerationScope> Contract for UserReport<S> {
     }
 }
 
-impl<S: ModerationScope> UserReport<S> {
-    pub fn valid(&self, moderator: Name) -> bool {
+impl UserReport {
+    pub fn valid(&self, moderation: Id, moderator: Name) -> bool {
         let data = &self.submission;
-        data.moderator == moderator
+        data.moderation == moderation && data.moderator == moderator
             && (data.kind != ReportKind::Appeal || data.subject == self.reporter)
             && !data.reason.trim().is_empty() && data.reason.chars().count() <= 160
             && !data.details.trim().is_empty() && data.details.chars().count() <= 8000

@@ -9,19 +9,18 @@ use serde::{Deserialize, Serialize};
 use std::{collections::{BTreeMap, BTreeSet, HashMap}, fs::{self, File, OpenOptions}, io::Write,
     path::{Path, PathBuf}, sync::{Arc, Mutex}, time::{Duration, Instant}};
 use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt, PermissionsExt};
-use crate::contracts::{ModerationScope, BanAction, BanDecision, BanRegistry, ReportAction, ReportKind, ReportedContent, UserReport};
+use crate::ModerationConfig;
+use crate::contracts::{BanAction, BanDecision, BanRegistry, ReportAction, ReportKind, ReportedContent, UserReport};
 mod review;
 use review::{ReportReviewer, ReviewSummary};
 
 pub type Failure = Box<dyn std::error::Error + Send + Sync>;
 type Responses = AsyncRx<spsc::List<Response>>;
 
-/// App-owned branding and deployment configuration. Protocol IDs are supplied
-/// separately by the app's ModerationScope and never rewritten by this service.
+/// App-owned moderation namespace, branding and deployment configuration.
 #[derive(Clone, Debug)]
 pub struct ServiceConfig {
-    pub app_name: String,
-    pub recipient: String,
+    pub moderation: ModerationConfig,
     pub env_prefix: String,
     pub default_directory: PathBuf,
     pub binary_name: String,
@@ -30,24 +29,36 @@ pub struct ServiceConfig {
 }
 
 impl ServiceConfig {
+    pub fn new(moderation: ModerationConfig, env_prefix: String) -> Result<Self, Failure> {
+        let _: lettre::Address = moderation.recipient.parse()?;
+        let message_id_domain = moderation.recipient.rsplit_once('@').unwrap().1.to_string();
+        if env_prefix.is_empty()
+            || !env_prefix.bytes().all(|c| c.is_ascii_uppercase() || c.is_ascii_digit() || c == b'_') {
+            return Err("The environment prefix must contain uppercase letters, digits or underscores.".into());
+        }
+        Ok(ServiceConfig {
+            moderation, env_prefix, default_directory: "state".into(),
+            binary_name: "moderation".into(), message_id_domain, server: Name::orange_me(),
+        })
+    }
+
     fn variable(&self, suffix: &str) -> String {format!("{}_{suffix}", self.env_prefix)}
     fn env(&self, suffix: &str) -> Result<String, std::env::VarError> {
         std::env::var(self.variable(suffix))
     }
 }
 
-pub struct Operator<S: ModerationScope>(std::marker::PhantomData<S>);
-impl<S: ModerationScope> Operator<S> {
-    pub async fn run(config: ServiceConfig) -> Result<(), Failure> {
-        let arguments: Vec<_> = std::env::args().skip(1).collect();
+pub struct Operator;
+impl Operator {
+    pub async fn run(config: ServiceConfig, arguments: Vec<String>) -> Result<(), Failure> {
         let directory = std::env::var_os(config.variable("MODERATION_DIR")).map(PathBuf::from)
             .unwrap_or_else(|| config.default_directory.clone());
         match arguments.first().map(String::as_str) {
-            Some("init") => Self::initialize(&directory, &config),
+            Some("init") => Operator::initialize(&directory, &config),
             Some("serve") => {
                 let _lock = ServerLock::acquire(&directory)?;
                 let mailer = Mailer::configured(config.clone()).await?;
-                Engine::<S>::open(directory, mailer).await?.run().await
+                Engine::open(directory, mailer).await?.run().await
             }
             Some("ban") if arguments.len() >= 3 => {
                 let subject = arguments[1].parse::<Name>()?;
@@ -55,15 +66,15 @@ impl<S: ModerationScope> Operator<S> {
                 if reason.trim().is_empty() || reason.chars().count() > 500 {
                     return Err("Use a ban reason of 1–500 characters.".into());
                 }
-                Self::command(&directory, BanDecision::Ban {subject, reason})
+                Operator::command(&directory, &config.moderation, BanDecision::Ban {subject, reason})
             }
             Some("unban") if arguments.len() == 2 => {
-                Self::command(&directory, BanDecision::Unban {subject: arguments[1].parse()?})
+                Operator::command(&directory, &config.moderation, BanDecision::Unban {subject: arguments[1].parse()?})
             }
             Some("reports") => {
-                let state = Store::<S>::read(&directory)?;
+                let state = Store::read(&directory, &config.moderation)?;
                 for (id, instance) in &state.reports {
-                    if let Some(report) = instance.confirmed().filter(|report| report.valid(state.secret.name())) {
+                    if let Some(report) = instance.confirmed().filter(|report| report.valid(config.moderation.id, state.secret.name())) {
                         println!("{id} {:?} reporter={} subject={} received={} evidence={} review={}",
                             report.submission.kind, report.reporter, report.submission.subject, report.received,
                             report.submission.evidence.len(), if state.reviews.contains_key(id) {"recorded"} else {"queued"});
@@ -73,16 +84,16 @@ impl<S: ModerationScope> Operator<S> {
             }
             Some("report") if arguments.len() == 2 => {
                 let id = arguments[1].parse::<Id>()?;
-                let state = Store::<S>::read(&directory)?;
+                let state = Store::read(&directory, &config.moderation)?;
                 let report = state.reports.get(&id).and_then(Instance::confirmed)
-                    .filter(|report| report.valid(state.secret.name())).ok_or("No confirmed report with that reference.")?;
-                println!("{}", Self::printable(&Mailer::body(&config, id, report, state.reviews.get(&id))));
+                    .filter(|report| report.valid(config.moderation.id, state.secret.name())).ok_or("No confirmed report with that reference.")?;
+                println!("{}", Operator::printable(&Mailer::body(&config, id, report, state.reviews.get(&id))));
                 Ok(())
             }
             Some("export-report") if arguments.len() == 3 => {
-                Self::export(&directory, arguments[1].parse()?, Path::new(&arguments[2]), &config)
+                Operator::export(&directory, arguments[1].parse()?, Path::new(&arguments[2]), &config)
             }
-            Some("bans") => Self::bans(&directory),
+            Some("bans") => Operator::bans(&directory, &config),
             Some("--help") | Some("help") | None => {
                 println!("{} init | serve | reports | report REFERENCE | export-report REFERENCE NEW_DIRECTORY | bans | ban AIRNAME REASON | unban AIRNAME\nSet {} to the protected service data directory. See README.md for SMTP and app configuration.", config.binary_name, config.variable("MODERATION_DIR"));
                 Ok(())
@@ -93,12 +104,15 @@ impl<S: ModerationScope> Operator<S> {
 
     fn initialize(directory: &Path, config: &ServiceConfig) -> Result<(), Failure> {
         if directory.join("state.json").exists() {return Err("Already initialized; retain the existing moderation identity.".into());}
-        Self::private_directory(directory)?;
-        Self::private_directory(&directory.join("commands"))?;
+        if config.moderation.authority.is_some() {
+            return Err("Initialize with no configured moderator, then use the generated AirName in the app configuration.".into());
+        }
+        Operator::private_directory(directory)?;
+        Operator::private_directory(&directory.join("commands"))?;
         let secret = Secret::new();
         let mut air = air::Air::new(secret.clone())?;
-        let registry = air.create::<BanRegistry<S>>(())?;
-        let state = Store::<S> {secret, air, registry, reports: BTreeMap::new(), emailed: BTreeSet::new(),
+        let registry = air.create::<BanRegistry>(config.moderation.id)?;
+        let state = Store {secret, air, registry, reports: BTreeMap::new(), emailed: BTreeSet::new(),
             applied: BTreeSet::new(), published: false, reviews: BTreeMap::new()};
         state.save(directory)?;
         println!("Moderation identity initialized locally.\n{}={}", config.variable("MODERATOR_AIRNAME"), state.secret.name());
@@ -106,29 +120,29 @@ impl<S: ModerationScope> Operator<S> {
         Ok(())
     }
 
-    fn command(directory: &Path, decision: BanDecision) -> Result<(), Failure> {
-        if !directory.join("state.json").is_file() {return Err("Initialize the moderation service first.".into());}
+    fn command(directory: &Path, config: &ModerationConfig, decision: BanDecision) -> Result<(), Failure> {
+        Store::read(directory, config)?;
         let _lock = CommandLock::acquire(directory)?;
         let sequence_path = directory.join("command-sequence.json");
         let previous: u64 = if sequence_path.exists() {
             serde_json::from_slice(&fs::read(&sequence_path)?)?
         } else {0};
         let sequence = previous.checked_add(1).ok_or("Command sequence exhausted.")?;
-        Self::atomic_json(&sequence_path, &sequence)?;
+        Operator::atomic_json(&sequence_path, &sequence)?;
         let id = Id::random();
         let commands = directory.join("commands");
-        Self::private_directory(&commands)?;
-        Self::atomic_json(&commands.join(format!("{id}.json")), &QueuedDecision {sequence, decision})?;
+        Operator::private_directory(&commands)?;
+        Operator::atomic_json(&commands.join(format!("{id}.json")), &QueuedDecision {sequence, decision})?;
         println!("Decision {id} queued in position {sequence}. It is not a confirmed ban-list change yet. The running service will sign and publish it; run bans to check confirmation.");
         Ok(())
     }
 
-    fn bans(directory: &Path) -> Result<(), Failure> {
-        let state = Store::<S>::read(directory)?;
+    fn bans(directory: &Path, config: &ServiceConfig) -> Result<(), Failure> {
+        let state = Store::read(directory, &config.moderation)?;
         if let Some(registry) = state.registry.confirmed() {
             println!("Confirmed ban-list revision {}", registry.revision);
             if registry.bans.is_empty() {println!("No confirmed messaging bans.");}
-            for (name, ban) in &registry.bans {println!("{name}: {}", Self::printable(&ban.reason));}
+            for (name, ban) in &registry.bans {println!("{name}: {}", Operator::printable(&ban.reason));}
         } else {println!("No confirmed ban list yet. Start the service and wait for AIR confirmation.");}
         if let Some(pending) = state.registry.pending()
             && state.registry.confirmed().is_none_or(|confirmed| confirmed.revision != pending.revision) {
@@ -144,7 +158,7 @@ impl<S: ModerationScope> Operator<S> {
         queued.sort_by_key(|command| command.sequence);
         for command in queued {
             match command.decision {
-                BanDecision::Ban {subject, reason} => println!("Queued #{}: ban {subject}: {}", command.sequence, Self::printable(&reason)),
+                BanDecision::Ban {subject, reason} => println!("Queued #{}: ban {subject}: {}", command.sequence, Operator::printable(&reason)),
                 BanDecision::Unban {subject} => println!("Queued #{}: unban {subject}", command.sequence),
             }
         }
@@ -152,23 +166,23 @@ impl<S: ModerationScope> Operator<S> {
     }
 
     fn export(directory: &Path, id: Id, output: &Path, config: &ServiceConfig) -> Result<(), Failure> {
-        let state = Store::<S>::read(directory)?;
+        let state = Store::read(directory, &config.moderation)?;
         let report = state.reports.get(&id).and_then(Instance::confirmed)
-            .filter(|report| report.valid(state.secret.name())).ok_or("No confirmed report with that reference.")?;
-        Self::write_export(config, id, report, state.reviews.get(&id), output)?;
+            .filter(|report| report.valid(config.moderation.id, state.secret.name())).ok_or("No confirmed report with that reference.")?;
+        Operator::write_export(config, id, report, state.reviews.get(&id), output)?;
         println!("Exported {} explicitly reported item(s) to {}. Files are private; original authorship is a reporter claim, not independently verified.", report.submission.evidence.len(), output.display());
         Ok(())
     }
 
-    fn write_export(config: &ServiceConfig, id: Id, report: &UserReport<S>, review: Option<&ReviewSummary>, output: &Path) -> Result<(), Failure> {
+    fn write_export(config: &ServiceConfig, id: Id, report: &UserReport, review: Option<&ReviewSummary>, output: &Path) -> Result<(), Failure> {
         // A fresh private directory and fixed filenames avoid following supplied
         // filenames, overwriting operator files, or exposing submitted media.
         fs::DirBuilder::new().mode(0o700).create(output)?;
-        Self::private_file(&output.join("report.txt"), Mailer::body(config, id, report, review).as_bytes())?;
+        Operator::private_file(&output.join("report.txt"), Mailer::body(config, id, report, review).as_bytes())?;
         for (index, evidence) in report.submission.evidence.iter().enumerate() {
             let filename = format!("{:02}-{}", index + 1, evidence.id);
             match &evidence.content {
-                ReportedContent::Text(text) => Self::private_file(&output.join(format!("{filename}.txt")), text.as_bytes())?,
+                ReportedContent::Text(text) => Operator::private_file(&output.join(format!("{filename}.txt")), text.as_bytes())?,
                 ReportedContent::Media(media) => {
                     let extension = match image::guess_format(&media.bytes) {
                         Ok(image::ImageFormat::Jpeg) => "jpg",
@@ -178,7 +192,7 @@ impl<S: ModerationScope> Operator<S> {
                         _ if media.bytes.get(4..8) == Some(b"ftyp") => "mp4",
                         _ => "bin",
                     };
-                    Self::private_file(&output.join(format!("{filename}.{extension}")), &media.bytes)?;
+                    Operator::private_file(&output.join(format!("{filename}.{extension}")), &media.bytes)?;
                 }
             }
         }
@@ -244,30 +258,34 @@ impl CommandLock {
 
 /// The state contains the authority secret and report content; keep it private.
 #[derive(Serialize, Deserialize)]
-#[serde(bound = "")]
-struct Store<S: ModerationScope> {
+struct Store {
     secret: Secret,
     air: air::Air,
-    registry: Instance<BanRegistry<S>>,
-    reports: BTreeMap<Id, Instance<UserReport<S>>>,
+    registry: Instance<BanRegistry>,
+    reports: BTreeMap<Id, Instance<UserReport>>,
     emailed: BTreeSet<Id>,
     applied: BTreeSet<Id>,
     published: bool,
     #[serde(default)]
     reviews: BTreeMap<Id, ReviewSummary>,
 }
-impl<S: ModerationScope> Store<S> {
-    fn read(directory: &Path) -> Result<Self, Failure> {
+impl Store {
+    fn read(directory: &Path, config: &ModerationConfig) -> Result<Self, Failure> {
         let value: Self = serde_json::from_slice(&fs::read(directory.join("state.json"))?)?;
         if !value.secret.path().is_empty()
             || value.secret.name().to_string() != value.secret.public(None).public_key().to_string()
-            || value.registry.pending().is_none_or(|registry| registry.authority != value.secret.name()) {
-            return Err("The saved moderation identity or registry is invalid; restore its backup.".into());
+            || config.authority.is_some_and(|authority| authority != value.secret.name())
+            || value.registry.location().contract != BanRegistry::id()
+            || value.registry.location().instance != Id::hash(&(config.id, value.secret.name()))
+            || value.registry.pending().is_none_or(|registry| {
+                registry.moderation != config.id || registry.authority != value.secret.name()
+            }) {
+            return Err("The saved moderation identity or registry does not match this configuration and protocol. Check the configuration; older protocol state needs migration.".into());
         }
         Ok(value)
     }
     fn save(&self, directory: &Path) -> Result<(), Failure> {
-        Operator::<S>::atomic_json(&directory.join("state.json"), self)
+        Operator::atomic_json(&directory.join("state.json"), self)
     }
 }
 
@@ -290,9 +308,9 @@ impl ServerLock {
 #[derive(Clone, Copy, Debug, Hash, PartialEq, Eq)]
 enum Route {Account(RequestType), Registry, Report(Id)}
 
-struct Engine<S: ModerationScope> {
+struct Engine {
     directory: PathBuf,
-    state: Store<S>,
+    state: Store,
     resolver: DefaultResolver,
     client: Client,
     streams: HashMap<Route, Responses>,
@@ -303,13 +321,13 @@ struct Engine<S: ModerationScope> {
     mailing: Option<(Id, tokio::task::JoinHandle<Result<(), ()>>)>,
     next_mail: Instant,
 }
-impl<S: ModerationScope> Engine<S> {
+impl Engine {
     async fn open(directory: PathBuf, mailer: Mailer) -> Result<Self, Failure> {
-        let state = Store::<S>::read(&directory)?;
+        let state = Store::read(&directory, &mailer.config.moderation)?;
         let mut resolver = DefaultResolver::default();
         let identity = resolver.resolve(mailer.config.server, None).await;
         let client = Client::new((*identity).clone(), "wss").await?;
-        let mut engine = Self {directory, state, resolver, client, streams: HashMap::new(), mailer, retry: HashMap::new(),
+        let mut engine = Engine {directory, state, resolver, client, streams: HashMap::new(), mailer, retry: HashMap::new(),
             reviewer: Arc::new(Mutex::new(ReportReviewer::default())), reviewing: None, mailing: None, next_mail: Instant::now()};
         for (route, request) in engine.state.air.start() {
             engine.send(Route::Account(route), request).await;
@@ -327,7 +345,7 @@ impl<S: ModerationScope> Engine<S> {
     }
 
     async fn run(&mut self) -> Result<(), Failure> {
-        println!("{} moderation service is running as {}. Reports and appeals are forwarded to {}.", self.mailer.config.app_name, self.state.secret.name(), self.mailer.config.recipient);
+        println!("{} moderation service is running as {}. Reports and appeals are forwarded to {}.", self.mailer.config.moderation.app_name, self.state.secret.name(), self.mailer.config.moderation.recipient);
         let mut tick = tokio::time::interval(Duration::from_secs(2));
         tick.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Skip);
         let mut terminate = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate())?;
@@ -369,10 +387,10 @@ impl<S: ModerationScope> Engine<S> {
     }
 
     async fn receive(&mut self, location: Location) -> Result<(), Failure> {
-        if location.server != self.mailer.config.server || location.contract != UserReport::<S>::id() {return Ok(());}
+        if location.server != self.mailer.config.server || location.contract != UserReport::id() {return Ok(());}
         let id = Id::hash(&location);
         if self.state.reports.contains_key(&id) {return Ok(());}
-        let mut report = Instance::<UserReport<S>>::receive(self.state.secret.clone(), location)?;
+        let mut report = Instance::<UserReport>::receive(self.state.secret.clone(), location)?;
         let request = report.start();
         self.state.reports.insert(id, report);
         self.state.save(&self.directory)?;
@@ -408,7 +426,7 @@ impl<S: ModerationScope> Engine<S> {
 
     async fn publish(&mut self) -> Result<(), Failure> {
         if !self.state.published && self.state.registry.confirmed().is_some() {
-            self.state.air.share(&mut self.resolver, BanRegistry::<S>::mailbox().name(), *self.state.registry.location()).await;
+            self.state.air.share(&mut self.resolver, BanRegistry::mailbox(self.mailer.config.moderation.id).name(), *self.state.registry.location()).await;
             self.state.published = true;
             self.state.save(&self.directory)?;
         }
@@ -426,7 +444,7 @@ impl<S: ModerationScope> Engine<S> {
         if self.reviewing.is_none() {
             let next = self.state.reports.iter().filter_map(|(id, instance)| {
                 if self.state.reviews.contains_key(id) {return None;}
-                instance.confirmed().filter(|report| report.valid(self.state.secret.name()))
+                instance.confirmed().filter(|report| report.valid(self.mailer.config.moderation.id, self.state.secret.name()))
                     .map(|report| (*id, report.clone()))
             }).min_by_key(|(_, report)| report.submitted);
             if let Some((id, report)) = next {
@@ -463,7 +481,7 @@ impl<S: ModerationScope> Engine<S> {
             let next = self.state.reports.iter().filter_map(|(id, instance)| {
                 if self.state.emailed.contains(id) || self.retry.get(id).is_some_and(|retry| *retry > Instant::now()) {return None;}
                 let review = self.state.reviews.get(id)?;
-                instance.confirmed().filter(|report| report.valid(moderator))
+                instance.confirmed().filter(|report| report.valid(self.mailer.config.moderation.id, moderator))
                     .map(|report| (*id, report.clone(), review.clone()))
             }).min_by_key(|(_, report, _)| report.submitted);
             if let Some((id, report, review)) = next {
@@ -478,7 +496,9 @@ impl<S: ModerationScope> Engine<S> {
         let mut acknowledged = false;
         for id in &self.state.emailed {
             if let Some(report) = self.state.reports.get_mut(id)
-                && report.pending().is_some_and(|report| !report.received) {
+                && report.pending().is_some_and(|report| {
+                    report.valid(self.mailer.config.moderation.id, moderator) && !report.received
+                }) {
                 report.send(ReportAction::Received).map_err(|error| -> Failure {error.into()})?;
                 acknowledged = true;
             }
@@ -518,7 +538,7 @@ enum MailTransport {
 
 impl Mailer {
     async fn configured(config: ServiceConfig) -> Result<Self, Failure> {
-        let recipient = config.recipient.parse()?;
+        let recipient = config.moderation.recipient.parse()?;
         let from = config.env("MAIL_FROM").or_else(|_| config.env("SMTP_FROM"))
             .map_err(|_| format!("Set {} to a verified sending address.", config.variable("MAIL_FROM")))?.parse()?;
         match config.env("MAIL_TRANSPORT").as_deref().unwrap_or("smtp") {
@@ -526,7 +546,7 @@ impl Mailer {
                 // The default provider uses the host's IAM role; no SMTP key is needed.
                 let aws = aws_config::load_defaults(aws_config::BehaviorVersion::latest()).await;
                 if aws.region().is_none() {return Err("Set AWS_REGION to the SES identity's region.".into());}
-                return Ok(Self {transport: MailTransport::Ses(aws_sdk_sesv2::Client::new(&aws)), from, recipient, config});
+                return Ok(Mailer {transport: MailTransport::Ses(aws_sdk_sesv2::Client::new(&aws)), from, recipient, config});
             }
             "smtp" => {},
             _ => return Err(format!("{} must be ses or smtp.", config.variable("MAIL_TRANSPORT")).into()),
@@ -545,15 +565,18 @@ impl Mailer {
             (Err(_), Err(_)) => {},
             _ => return Err("Set both SMTP username and password, or omit both for a trusted TLS relay.".into()),
         }
-        Ok(Self {transport: MailTransport::Smtp(builder.timeout(Some(Duration::from_secs(30))).build()), from, recipient, config})
+        Ok(Mailer {transport: MailTransport::Smtp(builder.timeout(Some(Duration::from_secs(30))).build()), from, recipient, config})
     }
 
-    fn body<S: ModerationScope>(config: &ServiceConfig, id: Id, report: &UserReport<S>, review: Option<&ReviewSummary>) -> String {
+    fn body(config: &ServiceConfig, id: Id, report: &UserReport, review: Option<&ReviewSummary>) -> String {
         let mut body = format!("{} moderation submission\nReference: {id}\nKind: {:?}\nReporter AirName: {}\nSubject AirName: {}\nSubmitted timestamp (nanoseconds): {}\n\nReason:\n{}\n\nDetails:\n{}\n\n",
-            config.app_name, report.submission.kind, report.reporter, report.submission.subject, report.submitted,
+            config.moderation.app_name, report.submission.kind, report.reporter, report.submission.subject, report.submitted,
             report.submission.reason, report.submission.details);
+        if report.submission.evidence.is_empty() {
+            body.push_str("Message content and media are not included. Review the reporter's explanation manually before making a moderation decision.\n");
+            return body;
+        }
         body.push_str("Explicitly selected evidence:\n");
-        if report.submission.evidence.is_empty() {body.push_str("No messages or media were selected.\n");}
         for (index, evidence) in report.submission.evidence.iter().enumerate() {
             body.push_str(&format!("\nItem {} — message {}\nReported author (reporter's claim): {}\nReported timestamp (nanoseconds): {}\n",
                 index + 1, evidence.id, evidence.author, evidence.timestamp));
@@ -574,12 +597,12 @@ impl Mailer {
         body
     }
 
-    async fn send<S: ModerationScope>(&self, id: Id, report: &UserReport<S>, review: &ReviewSummary) -> Result<(), Failure> {
+    async fn send(&self, id: Id, report: &UserReport, review: &ReviewSummary) -> Result<(), Failure> {
         let kind = if report.submission.kind == ReportKind::Appeal {"appeal"} else {"report"};
         let message = Message::builder().from(self.from.clone()).to(self.recipient.clone())
-            .subject(format!("{} {kind} [{id}]", self.config.app_name))
+            .subject(format!("{} {kind} [{id}]", self.config.moderation.app_name))
             .message_id(Some(format!("{}-{id}@{}", self.config.binary_name, self.config.message_id_domain)))
-            .header(ContentType::TEXT_PLAIN).body(Self::body(&self.config, id, report, Some(review)))?;
+            .header(ContentType::TEXT_PLAIN).body(Mailer::body(&self.config, id, report, Some(review)))?;
         match &self.transport {
             MailTransport::Smtp(transport) => {transport.send(message).await?;}
             MailTransport::Ses(client) => {

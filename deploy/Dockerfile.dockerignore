@@ -2,5 +2,4 @@
 **
 !moderation/
 !moderation/**
-!application/
-!application/**
+!app-moderation.json

@@ -6,7 +6,7 @@ use serde::{Deserialize, Serialize};
 use std::{io::Cursor, time::{Duration, Instant}};
 use tract_onnx::prelude::*;
 
-use crate::contracts::{ModerationScope, ReportedContent, ReportedMediaKind, UserReport};
+use crate::contracts::{ReportedContent, ReportedMediaKind, UserReport};
 
 /// A screening result for submitted copies, not proof of the claimed sender or
 /// a ban decision. The service never obtains a conversation's shared channel.
@@ -62,7 +62,7 @@ pub struct ReportReviewer {
 }
 
 impl ReportReviewer {
-    pub fn review<S: ModerationScope>(&mut self, report: &UserReport<S>) -> ReviewSummary {
+    pub fn review(&mut self, report: &UserReport) -> ReviewSummary {
         if let Err(reason) = report.submission.validate_evidence() {
             return ReviewSummary::incomplete(reason);
         }
