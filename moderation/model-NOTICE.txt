@@ -26,9 +26,10 @@ Classes: drawing, hentai, neutral, pornography, sexually suggestive.
 Fyko's published create_model.yml converts GantMan's
 https://github.com/GantMan/nsfw_model/releases/download/1.2.0/mobilenet_v2_140_224.1.zip
 to ONNX opset 16 using tf2onnx. CHK uses Core ML on supported Apple devices, with tract-onnx 0.22.1 as its CPU fallback.
-The loading and preprocessing implementation follows the nsfw 0.2.0 reference
-adapter, adapted for the tract version compatible with CHK's existing GPU
-dependencies. The nsfw crate itself is not linked.
+The loading, class order and normalization follow the nsfw 0.2.0 reference
+adapter. CHK preserves image proportions inside a 224 x 224 canvas with
+opaque RGB (127, 127, 127) padding instead of stretching the image to a square.
+The nsfw crate itself is not linked.
 
 Bundled gore model
 ------------------
@@ -40,8 +41,10 @@ Revision: 2b33625727f94d117e9896bec2521d8fa030caa2
 Download: https://huggingface.co/OwenElliott/image-safety-classifier-xs/resolve/2b33625727f94d117e9896bec2521d8fa030caa2/onnx/image-safety-classifier-xs.onnx
 Architecture: SwiftFormer XS, fine-tuned from timm/swiftformer_xs.dist_in1k.
 Model input: image, float32 [1, 3, 224, 224], RGB channels in 0-255 range.
-Preprocessing: bilinear resize to 224 x 224; channel normalization and softmax
-are included in the ONNX graph. Do not apply a second normalization or softmax.
+Upstream preprocessing: bilinear resize to 224 x 224. CHK fits the complete
+image inside 224 x 224 with the same gray padding used for the sexual model.
+Channel normalization and softmax are included in the ONNX graph. Do not apply
+a second normalization or softmax.
 Output classes: index 0 NSFL (gore), index 1 NSFW, index 2 SFW.
 CHK uses only NSFL, flagging scores >= 0.65. This is a product threshold,
 not a calibrated probability of a violation or an independently validated cutoff.
