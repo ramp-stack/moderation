@@ -192,7 +192,8 @@ impl UserReport {
         data.moderation == moderation && data.moderator == moderator
             && (data.kind != ReportKind::Appeal || data.subject == self.reporter)
             && !data.reason.trim().is_empty() && data.reason.chars().count() <= 160
-            && !data.details.trim().is_empty() && data.details.chars().count() <= 8000
+            && (data.kind != ReportKind::Appeal || !data.details.trim().is_empty())
+            && data.details.chars().count() <= 8000
             && data.validate_evidence().is_ok()
     }
 }

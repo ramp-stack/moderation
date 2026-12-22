@@ -12,13 +12,18 @@ tooling. This crate has no CHK, Orange, UI, or native application dependency.
 - `server`: AIR report receiver, selected-evidence review, SES/SMTP forwarding,
   and manual ban/unban commands through `service::Operator`.
 
-CHK apps return `Some(ModerationConfig::new(id, app_name, authority, recipient))`
-from `App::moderation()`. One stable ID identifies each app's moderation system;
-the moderator's AirName is a separate authority. Apps with no moderation return `None`.
+Apps provide a `ModerationConfig` with a stable app ID, app name, moderator AirName
+and report recipient. Pelican-CHK apps register it through the existing `run!` setup
+callback using `ctx.set_resource`. Apps without moderation omit that resource.
 No app-specific scope type or server crate is needed.
 
-Export that exact configuration with `Orange::moderation().unwrap().export(path)`
-(with `chk::App` in scope). The JSON contains public settings, never signing keys or
+The client API `ModerationConfig::initialize(identities)` activates saved report
+contracts and resumes their AIR delivery for the supplied identities. Pelican-CHK
+calls it for every saved account at startup and after account changes. Root builders
+do not initialize reports, and this operation creates no new reports.
+
+Export that exact configuration with `Orange::moderation().export(path)`.
+The JSON contains public settings, never signing keys or
 mail credentials. The shared executable reads it without linking any app or UI code:
 
 ```sh

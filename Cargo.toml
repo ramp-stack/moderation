@@ -14,7 +14,8 @@ required-features = ["server"]
 
 [features]
 default = []
-media-models = ["dep:include_dir", "dep:sha2"]
+client = ["dep:prism"]
+media-models = ["client", "dep:include_dir", "dep:sha2", "dep:image", "dep:tract-onnx", "dep:media", "dep:prism", "dep:ptsd", "dep:tokio"]
 server = [
     "dep:air_server", "dep:crossfire", "dep:futures", "dep:tokio", "dep:lettre",
     "dep:aws-config", "dep:aws-sdk-sesv2", "dep:image", "dep:tract-onnx",
@@ -22,6 +23,8 @@ server = [
 ]
 
 [dependencies]
+prism = {package = "prism2", version = "3.1.0", optional = true}
+ptsd = {package = "ptsd2", path = "../ptsd", optional = true}
 air = "4.0.1"
 serde = {version = "1", features = ["derive"]}
 serde_json = "1"
@@ -29,7 +32,7 @@ include_dir = {version = "0.7.4", optional = true}
 air_server = {version = "2.0.1", optional = true}
 crossfire = {version = "3.1", optional = true, features = ["tokio"]}
 futures = {version = "0.3", optional = true}
-tokio = {version = "1", optional = true, features = ["rt-multi-thread", "macros", "time", "signal"]}
+tokio = {version = "1", optional = true, features = ["rt-multi-thread", "macros", "time", "signal", "sync"]}
 lettre = {version = "0.11.24", optional = true, default-features = false, features = ["builder", "smtp-transport", "tokio1-rustls-tls"]}
 aws-config = {version = "1", optional = true, default-features = false, features = ["rt-tokio", "default-https-client"]}
 aws-sdk-sesv2 = {version = "1", optional = true}
