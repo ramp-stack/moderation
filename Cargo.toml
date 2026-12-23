@@ -37,7 +37,7 @@ lettre = {version = "0.11.24", optional = true, default-features = false, featur
 aws-config = {version = "1", optional = true, default-features = false, features = ["rt-tokio", "default-https-client"]}
 aws-sdk-sesv2 = {version = "1", optional = true}
 image = {version = "0.25.10", optional = true, default-features = false, features = ["jpeg", "png", "gif", "webp"]}
-tract-onnx = {version = "=0.22.1", optional = true}
+tract-onnx = {version = "=0.22.3", optional = true}
 rustrict = {version = "=0.7.39", optional = true, default-features = false, features = ["censor"]}
 media = {package = "media2", version = "=0.1.1", optional = true}
 
